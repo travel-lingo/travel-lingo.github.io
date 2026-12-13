@@ -86,6 +86,8 @@ h1,h2,h3,.f{font-family:"Baloo Bhai 2",Nunito,sans-serif;line-height:1.1}
 @keyframes wobble{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.node.go button{animation:goPress .4s ease-out}
+@keyframes goPress{45%{transform:scale(1.15)}}
 .node.shake{animation:none}.node.shake button{animation:shake .4s}
 
 /* lesson */
@@ -208,6 +210,14 @@ footer b{color:var(--gold)}
 .pref span{flex:1;font-weight:800}.pref small{display:block;color:var(--soft);font-weight:700;font-size:14px}
 .pref b{font-size:14px;border-radius:999px;padding:3px 12px;background:var(--chip);color:var(--soft)}
 .pref[aria-pressed=true] b{background:var(--fir);color:#fff}
+.prefs{display:grid;gap:12px}
+.gpref{flex-wrap:wrap}.gpref>span{min-width:180px}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:none;font-weight:800;font-size:14px;border-radius:999px;padding:8px 12px;min-height:40px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--fir);color:#fff}
+.gnote{display:block;grid-column:1/-1;font-size:14px;font-weight:700;color:var(--soft);margin-top:6px}
+.gnote .fr{font-weight:800;color:var(--ink)}.sheet .gnote,.sheet .gnote .fr{color:inherit}
+.item .gnote{grid-column:1}
 html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
 html.calm #deco{display:none}
 mark{background:light-dark(#ffe58a,#5a4400);color:inherit;border-radius:4px;padding:0 1px}
@@ -241,6 +251,7 @@ mark{background:light-dark(#ffe58a,#5a4400);color:inherit;border-radius:4px;padd
 .endin{flex:1;overflow:auto;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:safe center;padding:28px 20px 20px;gap:10px}
 .endfoot{width:100%;border-top:2px solid var(--line);padding:14px 16px;display:flex;justify-content:center}
 .endfoot .b{width:100%;max-width:420px}
+.cheer{display:grid;justify-items:center;gap:0;margin:2px 0 4px}.cheer .fr{font-size:24px;font-weight:800;color:var(--fir)}.cheer .rom{font-size:15px}.cheer .en{font-weight:700;color:var(--soft);font-size:15px}
 .goalhit{background:var(--gold);color:#3b2600;font-weight:800;border-radius:999px;padding:6px 16px}
 .recap{width:100%;max-width:480px;text-align:left;margin-top:4px}
 .recap h2{font-size:20px;margin:6px 0 4px}
@@ -274,7 +285,7 @@ mark{background:light-dark(#ffe58a,#5a4400);color:inherit;border-radius:4px;padd
     <div class="goal"><strong class="f">Daily goal</strong><div class="gbar" role="progressbar" aria-label="Daily goal" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0"><i id="gBar" style="width:0"></i></div><strong id="gTxt">0/30 XP</strong></div>
     <div class="rev" id="rev" hidden></div>
     <div id="path"></div>
-    <div class="prefs"><button class="pref" id="calm" aria-pressed="false"><span>Calm mode<small>Stops the moving decorations and confetti</small></span><b>Off</b></button></div>
+    <div class="prefs"><div class="pref gpref"><span>I speak as<small>Some phrases change depending on who is speaking</small></span><div class="seg" role="group" aria-label="I speak as" id="gender"><button data-g="">Not set</button><button data-g="m">Man</button><button data-g="f">Woman</button></div></div><button class="pref" id="calm" aria-pressed="false"><span>Calm mode<small>Stops the moving decorations and confetti</small></span><b>Off</b></button></div>
   </div>
 </section>
 
@@ -298,6 +309,7 @@ pick:'Greetings, family, food, getting around and festival wishes',search:'Searc
 footer:'Emergency anywhere in India: <b>112</b> (also 108 for an ambulance).',credit:"Gujarati voice generated with Meta's MMS text-to-speech model (CC BY-NC 4.0).",
 mascotName:'Mor the peacock',howSay:'How do you say this in Gujarati?',write:'Write this in Gujarati',wrong:'Not quite…',gift:'Bhet! A gift! +20 XP',opened:'Already opened. Saras!',
 wins:['Tame Gujarati bolo chho! You speak Gujarati!','Shaabaash! Well done!','Baa would be proud!'],decoClass:'kites',
+VAR:{'મને થાક લાગ્યો છે':{m:['હું થાકી ગયો છું','hu thaaki gayo chhu'],f:['હું થાકી ગઈ છું','hu thaaki gai chhu']},'હું વિદ્યાર્થી છું':{m:['હું વિદ્યાર્થી છું','hu vidyaarthi chhu'],f:['હું વિદ્યાર્થિની છું','hu vidyaarthini chhu']}},
 WHO:{'મમ્મી':'Your mother','પપ્પા':'Your father','બા':"Your dad's mother",'દાદા':"Your dad's father",'નાના':"Your mum's father",'નાની':"Your mum's mother",'ભાઈ':'A boy with the same parents as you','બહેન':'A girl with the same parents as you','કાકા':"Your dad's brother",'મામા':"Your mum's brother",'માસી':"Your mum's sister",'ફોઈ':"Your dad's sister"},
 T:[
 {id:'greet',name:'Greetings',sub:'Hello, thank you, goodbye',c:'#b0186a',d:'#7a0f49',p:[
@@ -315,6 +327,8 @@ T:[
 ['દાદા',"Grandad (dad's father)",'daadaa'],['નાના',"Grandad (mum's father)",'naanaa'],['નાની',"Grandma (mum's mother)",'naani'],
 ['ભાઈ','Brother','bhaai'],['બહેન','Sister','ben'],['કાકા',"Uncle (dad's brother)",'kaakaa'],['મામા',"Uncle (mum's brother)",'maamaa'],
 ['માસી',"Aunt (mum's sister)",'maasi'],['ફોઈ',"Aunt (dad's sister)",'foi'],['આ મારી બહેન છે','This is my sister','aa maari ben chhe']]},
+{id:"feel",name:"Feelings",sub:"Happy, cold, bored or worried",c:'#c0396b',d:'#86264a',p:[
+["તમને કેવું લાગે છે?","How are you feeling?","tamne kevu laage chhe?"],["હું ખુશ છું","I'm happy","hu khush chhu"],["હું ઉદાસ છું","I'm sad","hu udaas chhu"],["મને ઠંડી લાગે છે","I'm cold","mane thandi laage chhe"],["મને ગરમી લાગે છે","I'm hot","mane garmi laage chhe"],["મને કંટાળો આવે છે","I'm bored","mane kantaalo aave chhe"],["મને ઊંઘ આવે છે","I'm sleepy","mane oongh aave chhe"],["મને ચિંતા થાય છે","I'm worried","mane chintaa thaay chhe"],["મને ડર લાગે છે","I'm scared","mane dar laage chhe"],["મને બહુ આનંદ થયો","I'm so pleased","mane bahu aanand thayo"],["મને તમારી યાદ આવી","I missed you","mane tamaari yaad aavi"],["ચિંતા ન કરો","Don't worry","chintaa na karo"]]},
 {id:'food',name:'Food & eating',sub:'At the table',c:'#d9731a',d:'#9c4f0c',p:[
 ['જમવાનું તૈયાર છે','Food is ready','jamvaanu taiyaar chhe'],['મને ભૂખ લાગી છે',"I'm hungry",'mane bhookh laagi chhe'],
 ['મને તરસ લાગી છે',"I'm thirsty",'mane taras laagi chhe'],['થોડું પાણી આપશો?','Could I have some water?','thodu paani aapsho?'],
@@ -323,6 +337,8 @@ T:[
 ['રોટલી, દાળ, ભાત, શાક','Chapati, dal, rice, curry','rotli, daal, bhaat, shaak'],['હું શાકાહારી છું',"I'm vegetarian",'hu shaakaahaari chhu']]},
 {id:"meal",name:"Eating together",sub:"At the family table",c:'#b5541a',d:'#7f3a10',p:[
 ["ચાલો, જમવા બેસીએ","Let's sit down to eat","chaalo, jamvaa besiye"],["જમો, જમો!","Eat, eat! Help yourself","jamo, jamo!"],["મને થોડું આપજો","Just a little for me, please","mane thodu aapjo"],["દાળ આપશો?","Could you pass the dal?","daal aapsho?"],["એક રોટલી વધારે?","One more chapati?","ek rotli vadhaare?"],["મારું પેટ ભરાઈ ગયું","I'm full","maaru pet bharaai gayu"],["આ કોણે બનાવ્યું?","Who made this?","aa kone banaavyu?"],["તમે બહુ સરસ રસોઈ બનાવો છો","You cook really well","tame bahu saras rasoi banaavo chho"],["મને આ બહુ ભાવે છે","I really love this dish","mane aa bahu bhaave chhe"],["હાથ ધોઈ લો","Wash your hands","haath dhoi lo"],["મીઠાઈ કોને જોઈએ?","Who wants sweets?","meethaai kone joie?"],["હું વાસણ ધોઈ દઉં?","Shall I wash the dishes?","hu vaasan dhoi dau?"]]},
+{id:"home",name:"Home & routine",sub:"Mornings, bedtime and around the house",c:'#8a5a2b',d:'#5f3d1c',p:[
+["હું સવારે સાત વાગ્યે ઊઠું છું","I get up at seven in the morning","hu savaare saat vaagye oothu chhu"],["હું નાહવા જાઉં છું","I'm going for a shower","hu naahvaa jaau chhu"],["નાસ્તો તૈયાર છે","Breakfast is ready","naasto taiyaar chhe"],["બાથરૂમ ખાલી છે?","Is the bathroom free?","baathroom khaali chhe?"],["લાઇટ બંધ કરો","Turn off the light","laait bandh karo"],["પંખો ચાલુ કરો","Turn on the fan","pankho chaalu karo"],["દરવાજો બંધ કરો","Close the door","darvaajo bandh karo"],["ચાવી ક્યાં છે?","Where is the key?","chaavi kyaa chhe?"],["મારે થોડો આરામ કરવો છે","I need a little rest","maare thodo aaraam karvo chhe"],["હું સૂવા જાઉં છું","I'm going to bed","hu soovaa jaau chhu"],["શુભ રાત્રિ","Good night","shubh raatri"],["સવારે મળીએ","See you in the morning","savaare maliye"]]},
 {id:'out',name:'Out and about',sub:'Shops, directions, rickshaws',c:'#2a7fc0',d:'#185785',p:[
 ['આ કેટલાનું છે?','How much is this?','aa ketlaanu chhe?'],['બહુ મોંઘું છે',"It's too expensive",'bahu monghu chhe'],
 ['બાથરૂમ ક્યાં છે?','Where is the toilet?','baathroom kyaa chhe?'],['ડાબે','On the left','daabe'],['જમણે','On the right','jamne'],
@@ -332,18 +348,28 @@ T:[
 ["ચાલો, રમીએ!","Let's play!","chaalo, ramiye!"],["તમારો વારો","Your turn","tamaaro vaaro"],["મારો વારો","My turn","maaro vaaro"],["હવે કોનો વારો છે?","Whose turn is it now?","have kono vaaro chhe?"],["પત્તાં ચીપો","Shuffle the cards","pattaa cheepo"],["પાસો નાખો","Roll the dice","paaso naakho"],["નિયમો શું છે?","What are the rules?","niyamo shu chhe?"],["કોણ જીતે છે?","Who's winning?","kon jeete chhe?"],["આપણે જીતી ગયા!","We won!","aapne jeeti gayaa!"],["ચીટિંગ નહીં!","No cheating!","cheating nahi!"],["સરસ રમ્યા!","Well played!","saras ramyaa!"],["ફરી એક વાર!","One more time!","fari ek vaar!"]]},
 {id:"fun",name:"Doing things together",sub:"Outings, photos and plans",c:'#3d5bc2',d:'#2a3f88',p:[
 ["આજે શું કરીશું?","What shall we do today?","aaje shu karishu?"],["ચાલો, ફરવા જઈએ","Let's go for a walk","chaalo, farvaa jaiye"],["ચાલો, ફિલ્મ જોઈએ","Let's watch a film","chaalo, film joiye"],["ચાલો, ફોટો પાડીએ","Let's take a photo","chaalo, foto paadiye"],["મંદિર જઈશું?","Shall we go to the temple?","mandir jaishu?"],["ચાલો, ખરીદી કરવા જઈએ","Let's go shopping","chaalo, khareedi karvaa jaiye"],["અમારી સાથે આવો","Come with us","amaari saathe aavo"],["મારી રાહ જુઓ","Wait for me","maari raah juo"],["જલ્દી કરો!","Hurry up!","jaldi karo!"],["મને થાક લાગ્યો છે","I'm tired","mane thaak laagyo chhe"],["બહુ મજા આવી!","That was so much fun!","bahu majaa aavi!"],["કાલે ફરી મળીશું","See you again tomorrow","kaale fari malishu"]]},
+{id:"describe",name:"Describing things",sub:"Colours, sizes and compliments",c:'#a8327f',d:'#74225a',p:[
+["લાલ","Red","laal"],["લીલો","Green","leelo"],["પીળો","Yellow","peelo"],["વાદળી","Blue","vaadli"],["કાળો","Black","kaalo"],["સફેદ","White","safed"],["મોટું","Big","motu"],["નાનું","Small","naanu"],["સુંદર","Beautiful","sundar"],["આ બહુ સુંદર છે","This is very beautiful","aa bahu sundar chhe"],["તમારી સાડી બહુ સરસ છે","Your sari is lovely","tamaari saadi bahu saras chhe"],["મારો મનપસંદ રંગ વાદળી છે","My favourite colour is blue","maaro manpasand rang vaadli chhe"]]},
+{id:"weather",name:"Weather",sub:"Sun, rain and kite-flying wind",c:'#24709e',d:'#184e6f',p:[
+["આજે હવામાન કેવું છે?","What's the weather like today?","aaje havaamaan kevu chhe?"],["આજે બહુ ગરમી છે","It's very hot today","aaje bahu garmi chhe"],["આજે ઠંડી છે","It's cold today","aaje thandi chhe"],["વરસાદ પડે છે","It's raining","varsaad pade chhe"],["તડકો છે","It's sunny","tadko chhe"],["પવન છે","It's windy","pavan chhe"],["વાદળ છે","It's cloudy","vaadal chhe"],["છત્રી લઈ લો","Take an umbrella","chhatri lai lo"],["કાલે વરસાદ પડશે","It'll rain tomorrow","kaale varsaad padshe"],["પતંગ માટે સરસ પવન છે","It's a great wind for kites","patang maate saras pavan chhe"],["ઇંગ્લેન્ડમાં બહુ ઠંડી હોય છે","It's very cold in England","inglendmaa bahu thandi hoy chhe"],["ચોમાસું","The monsoon season","chomaasu"]]},
+{id:"phone",name:"Phone & messages",sub:"Calls, texts and wifi",c:'#2e6b57',d:'#1f4a3c',p:[
+["હેલો, કોણ બોલો છો?","Hello, who's speaking?","helo, kon bolo chho?"],["હું તમને ફોન કરીશ","I'll call you","hu tamne fon karish"],["મને ફોન કરજો","Give me a call","mane fon karjo"],["તમારો નંબર શું છે?","What's your number?","tamaaro nambar shu chhe?"],["મેસેજ મોકલજો","Send me a message","mesej mokaljo"],["ફોટો મોકલો","Send the photo","foto mokalo"],["વાઇફાઇનો પાસવર્ડ શું છે?","What's the wifi password?","waaifaaino paasvard shu chhe?"],["મારો ફોન ચાર્જ કરવો છે","I need to charge my phone","maaro fon chaarj karvo chhe"],["અવાજ નથી આવતો","I can't hear you","avaaj nathi aavto"],["નેટવર્ક નથી","There's no signal","netvark nathi"],["વીડિયો કૉલ કરીએ?","Shall we video call?","vidiyo kol kariye?"],["હું પછી વાત કરું","I'll talk later","hu pachhi vaat karu"]]},
 {id:'nums',name:'Numbers & time',sub:'Money, days and times',c:'#6a4fb3',d:'#463380',p:[
 ['એક, બે, ત્રણ','One, two, three','ek, be, tran'],['ચાર, પાંચ, છ','Four, five, six','chaar, paanch, chha'],['સાત, આઠ, નવ, દસ','Seven, eight, nine, ten','saat, aath, nav, das'],
 ['વીસ','Twenty','vees'],['પચાસ','Fifty','pachaas'],['સો','One hundred','so'],['સો રૂપિયા','A hundred rupees','so rupiyaa'],
 ['કેટલા વાગ્યા?','What time is it?','ketlaa vaagyaa?'],['આજે','Today','aaje'],['કાલે','Tomorrow (or yesterday)','kaale'],['સવાર / સાંજ','Morning / evening','savaar / saanj']]},
+{id:"days",name:"Days & dates",sub:"Weekdays, dates and birthdays",c:'#7048b0',d:'#4e3280',p:[
+["સોમવાર","Monday","somvaar"],["મંગળવાર","Tuesday","mangalvaar"],["બુધવાર","Wednesday","budhvaar"],["ગુરુવાર","Thursday","guruvaar"],["શુક્રવાર","Friday","shukravaar"],["શનિવાર","Saturday","shanivaar"],["રવિવાર","Sunday","ravivaar"],["આજે કયો વાર છે?","What day is it today?","aaje kayo vaar chhe?"],["આજે કઈ તારીખ છે?","What's the date today?","aaje kai taareekh chhe?"],["આવતા અઠવાડિયે","Next week","aavtaa athvaadiye"],["ગયા મહિને","Last month","gayaa mahine"],["તમારો જન્મદિવસ ક્યારે છે?","When is your birthday?","tamaaro janmadivas kyaare chhe?"],["અમે સોમવારે પાછા જઈશું","We go back on Monday","ame somvaare paachhaa jaishu"]]},
+{id:"health",name:"Health & body",sub:"Feeling unwell and getting help",c:'#a3123a',d:'#6e0b27',p:[
+["મને સારું નથી લાગતું","I don't feel well","mane saaru nathi laagtu"],["મારું માથું દુખે છે","I have a headache","maaru maathu dukhe chhe"],["મારું પેટ દુખે છે","I have a stomach ache","maaru pet dukhe chhe"],["મને તાવ છે","I have a fever","mane taav chhe"],["મને શરદી થઈ છે","I have a cold","mane shardi thai chhe"],["આંખ, કાન, નાક","Eye, ear, nose","aankh, kaan, naak"],["ડૉક્ટરને બોલાવો","Call a doctor","doktarne bolaavo"],["દવાની દુકાન ક્યાં છે?","Where is the chemist?","davaani dukaan kyaa chhe?"],["મને દવા જોઈએ છે","I need medicine","mane davaa joie chhe"],["મને એલર્જી છે","I'm allergic","mane elarji chhe"],["હવે સારું છે","I'm better now","have saaru chhe"],["જલ્દી સાજા થઈ જાઓ","Get well soon","jaldi saajaa thai jaao"]]},
 {id:'fest',name:'Celebrations',sub:'Wishes and festivals',c:'#c8162f',d:'#8f0c1f',p:[
 ['નાતાલની શુભેચ્છા','Merry Christmas','naataalni shubhechchhaa'],['નવા વર્ષની શુભેચ્છા','Happy New Year','navaa varshni shubhechchhaa'],
 ['સાલ મુબારક','Happy Gujarati New Year','saal mubaarak'],['દિવાળીની શુભેચ્છા','Happy Diwali','divaalini shubhechchhaa'],
 ['જન્મદિવસની શુભેચ્છા','Happy birthday','janmadivasni shubhechchhaa'],['અભિનંદન','Congratulations','abhinandan'],['તમને પણ','Same to you','tamne pan'],
 ['પતંગ','Kite','patang'],['ઉત્તરાયણ','Kite festival (14 January)','uttaraayan'],['કાપ્યો છે!','Got it! (when you cut a rival kite)','kaapyo chhe!'],
-['ગરબા','Garba (the Navratri dance)','garbaa'],['મીઠાઈ','Sweets','meethaai']]}],TIPS:[['Page laagu પગે લાગું','Bend to touch an elder\'s feet when you greet them. It\'s the respectful hello for grandparents and older relatives.'],['Pattaa પત્તાં','Card games come out at every family gathering, especially around Diwali. Learn "tamaaro vaaro" (your turn)!'],['Kem chho? કેમ છો?','Reply majaa-maa (I\'m fine). It\'s the everyday "how are you".'],['Ben and bhai','Gujaratis add -ben (sister) or -bhai (brother) to names to be polite, like Priya-ben or Raj-bhai.'],
+['ગરબા','Garba (the Navratri dance)','garbaa'],['મીઠાઈ','Sweets','meethaai']]}],CHEER:{win:[["શાબાશ!","Well done!","shaabaash!"],["ખૂબ સરસ!","Excellent!","khoob saras!"],["બહુ સરસ કામ!","Great work!","bahu saras kaam!"],["તમે બહુ સરસ કરો છો!","You're doing really well!","tame bahu saras karo chho!"],["આમ જ ચાલુ રાખો!","Keep it up!","aam j chaalu raakho!"],["વાહ, કમાલ છે!","Wow, brilliant!","vaah, kamaal chhe!"],["તમે ઝડપથી શીખો છો!","You're learning fast!","tame jhadapthi sheekho chho!"]],keep:[["હિંમત ન હારો!","Don't give up!","himmat na haaro!"],["ચાલુ રાખો!","Keep going!","chaalu raakho!"],["બસ થોડું બાકી છે!","You're nearly there!","bas thodu baaki chhe!"]]},TIPS:[['Page laagu પગે લાગું','Bend to touch an elder\'s feet when you greet them. It\'s the respectful hello for grandparents and older relatives.'],['Pattaa પત્તાં','Card games come out at every family gathering, especially around Diwali. Learn "tamaaro vaaro" (your turn)!'],['Kem chho? કેમ છો?','Reply majaa-maa (I\'m fine). It\'s the everyday "how are you".'],['Ben and bhai','Gujaratis add -ben (sister) or -bhai (brother) to names to be polite, like Priya-ben or Raj-bhai.'],
 ['Aav-jo આવજો','Goodbye literally means "please come again".'],['Bas! બસ!','Relatives will keep serving you. "Bas, have nahi" means enough, no more.'],
-['Uttarayan ઉત્તરાયણ','On 14 January everyone flies kites from the rooftops and eats undhiyu and chikki.'],['Jay Shree Krishna','Many Gujarati families greet each other with this instead of namaste.']],PRAISE:['Shaabaash! શાબાશ!','Saras! સરસ!','Khoob saras! ખૂબ સરસ!','Wah! વાહ!','Ekdam barabar! એકદમ બરાબર!'],ic:{me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',meet:'<circle cx="12" cy="12" r="9"/><path d="M8 14.5c1.5 2 6.5 2 8 0M9 9.5h.01M15 9.5h.01"/>',greet:'<path d="M4 5h16v10H9l-5 4z"/>',family:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7M13 20c0-3 2-5 4-5s4 2 4 5"/>',
+['Uttarayan ઉત્તરાયણ','On 14 January everyone flies kites from the rooftops and eats undhiyu and chikki.'],['Jay Shree Krishna','Many Gujarati families greet each other with this instead of namaste.']],PRAISE:['Shaabaash! શાબાશ!','Saras! સરસ!','Khoob saras! ખૂબ સરસ!','Wah! વાહ!','Ekdam barabar! એકદમ બરાબર!'],ic:{health:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',days:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',weather:'<circle cx="8" cy="8" r="3"/><path d="M8 2v1M2 8h1M3.8 3.8l.7.7M12.2 3.8l-.7.7M7 20h10a4 4 0 0 0 0-8 5 5 0 0 0-9.5 1.5A3.3 3.3 0 0 0 7 20z"/>',describe:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11h.01M10 7h.01M15 7h.01"/>',home:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',feel:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',meet:'<circle cx="12" cy="12" r="9"/><path d="M8 14.5c1.5 2 6.5 2 8 0M9 9.5h.01M15 9.5h.01"/>',greet:'<path d="M4 5h16v10H9l-5 4z"/>',family:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7M13 20c0-3 2-5 4-5s4 2 4 5"/>',
 food:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',out:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
 nums:'<path d="M3 8l2-2v12M9 9a2.5 2.5 0 0 1 5 0c0 3-5 5-5 9h5M17 6h4l-2 4a3 3 0 1 1-2 5"/>',fest:'<path d="M12 2l7 8-7 9-7-9z"/><path d="M12 2v17M5 10h14M12 19c-1 2 1 2 0 3"/>',
 gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',
@@ -366,6 +392,7 @@ footer:'Emergency anywhere in France: <b>112</b> (also 15 ambulance, 17 police, 
 credit:'French voice generated with Piper from the SIWIS dataset (CC BY 4.0).',
 mascotName:'Pip the robin',howSay:'How do you say this in French?',write:'Write this in French',wrong:'Pas tout à fait…',gift:'Cadeau ! +20 XP',opened:'Already opened. Joyeux Noël!',
 wins:['Tu parles français !','Bien joué !','Le Père Noël est impressionné !'],decoClass:'snow',
+VAR:{'Enchanté !':{m:['Enchanté !','ahn-shahn-TAY'],f:['Enchantée !','ahn-shahn-TAY']},'Je suis ravi !':{m:['Je suis ravi !','zhuh swee ra-VEE'],f:['Je suis ravie !','zhuh swee ra-VEE']},'Je suis fatigué':{m:['Je suis fatigué','zhuh swee fa-tee-GAY'],f:['Je suis fatiguée','zhuh swee fa-tee-GAY']},'Je suis végétarien':{m:['Je suis végétarien','zhuh swee vay-zhay-ta-RYAN'],f:['Je suis végétarienne','zhuh swee vay-zhay-ta-RYEN']},'Je suis perdu':{m:['Je suis perdu','zhuh swee pair-DEW'],f:['Je suis perdue','zhuh swee pair-DEW']},'Je fais des études':{m:['Je suis étudiant','zhuh swee ay-tew-DYAHN'],f:['Je suis étudiante','zhuh swee ay-tew-DYAHNT']}},
 T:[
 {id:'basics',name:'Essentials',sub:'Hello, please, thank you',c:'#1d7a4c',d:'#125234',p:[
 ['Bonjour','Hello / good day','bon-ZHOOR'],['Bonsoir','Good evening','bon-SWAHR'],['Au revoir','Goodbye','oh ruh-VWAHR'],
@@ -376,6 +403,10 @@ T:[
 ["Enchanté !","Nice to meet you!","ahn-shahn-TAY"],["Comment ça va ?","How's it going?","ko-mahn sah VAH"],["Ça va bien, merci","I'm fine, thanks","sah vah BYAN mair-SEE"],["Je m'appelle…","My name is…","zhuh ma-PEL"],["Voici mon mari","This is my husband","vwah-SEE mohn ma-REE"],["Voici ma femme","This is my wife","vwah-SEE ma FAM"],["Je viens d'Angleterre","I'm from England","zhuh vyan dahn-gluh-TAIR"],["On se fait la bise ?","Shall we kiss on the cheek?","ohn suh fay la BEEZ"],["Ça fait longtemps !","It's been ages!","sah fay lohn-TAHN"],["Entrez, je vous en prie","Come in, please","ahn-TRAY zhuh vooz ahn PREE"],["Merci pour l'invitation","Thanks for having us","mair-SEE poor lan-vee-ta-SYOHN"],["À bientôt !","See you soon!","ah byan-TOH"]]},
 {id:"me",name:"About me",sub:"Home, work, study and hobbies",c:'#0f6e8c',d:'#0a4d62',p:[
 ["J'habite à Londres","I live in London","zha-BEET ah LOHN-druh"],["J'ai trente ans","I'm thirty","zhay trahnt AHN"],["J'ai deux enfants","I have two children","zhay duhz ahn-FAHN"],["Je fais des études","I'm a student","zhuh fay dayz ay-TEWD"],["J'étudie l'histoire","I study history","zhay-tew-DEE lees-TWAR"],["Je travaille dans un bureau","I work in an office","zhuh tra-VYE dahnz uhn bew-ROH"],["Vous faites quoi dans la vie ?","What do you do for a living?","voo fet KWAH dahn la VEE"],["Qu'est-ce que tu aimes faire ?","What do you like doing?","kess kuh tew EM FAIR"],["J'aime cuisiner","I like cooking","zhem kwee-zee-NAY"],["J'aime lire","I like reading","zhem LEER"],["J'adore le football","I love football","zha-DOR luh foot-BOL"],["J'aime voyager","I like travelling","zhem vwah-ya-ZHAY"]]},
+{id:"family",name:"Family",sub:"Who is who",c:'#0e7c86',d:'#095860',p:[
+["La famille","The family","la fa-MEE"],["Ma mère","My mum","ma MAIR"],["Mon père","My dad","mohn PAIR"],["Ma grand-mère","My grandma","ma grahn-MAIR"],["Mon grand-père","My grandad","mohn grahn-PAIR"],["Mon frère","My brother","mohn FRAIR"],["Ma sœur","My sister","ma SUR"],["Mon fils","My son","mohn FEESS"],["Ma fille","My daughter","ma FEE"],["Mon oncle et ma tante","My uncle and aunt","mohn OHN-kluh ay ma TAHNT"],["Mon cousin","My cousin","mohn koo-ZAN"],["Voici mes enfants","These are my children","vwah-SEE mayz ahn-FAHN"]]},
+{id:"feel",name:"Feelings",sub:"Happy, cold, bored or worried",c:'#c0396b',d:'#86264a',p:[
+["Comment tu te sens ?","How are you feeling?","ko-MAHN tew tuh SAHN"],["Je suis ravi !","I'm delighted!","zhuh swee ra-VEE"],["Je suis triste","I'm sad","zhuh swee TREEST"],["J'ai froid","I'm cold","zhay FRWAH"],["J'ai chaud","I'm hot","zhay SHOH"],["J'ai faim","I'm hungry","zhay FAN"],["J'ai soif","I'm thirsty","zhay SWAF"],["J'ai peur","I'm scared","zhay PUR"],["Je m'ennuie","I'm bored","zhuh mahn-NWEE"],["J'ai sommeil","I'm sleepy","zhay so-MAY"],["Ne t'inquiète pas","Don't worry","nuh tan-KYET PAH"],["Tu m'as manqué","I missed you","tew ma mahn-KAY"]]},
 {id:'noel',name:'Christmas',sub:'Greetings and festive words',c:'#c8162f',d:'#8f0c1f',p:[
 ['Joyeux Noël !','Merry Christmas!','zhwah-yuh no-EL'],['Bonnes fêtes !','Happy holidays!','bun FET'],['Bonne année !','Happy New Year!','bun ah-NAY'],
 ['Le marché de Noël','The Christmas market','luh mar-SHAY duh no-EL'],['Le sapin de Noël','The Christmas tree','luh sa-PAN duh no-EL'],['Le vin chaud','Mulled wine','luh van SHOH'],
@@ -404,20 +435,30 @@ T:[
 ["J'ai une réservation",'I have a booking','zhay ewn ray-zair-va-SYOHN'],['Au nom de…','In the name of…','oh NOHN duh'],['Pour trois nuits','For three nights','poor trwah NWEE'],
 ['À quelle heure est le petit-déjeuner ?','What time is breakfast?','ah kel UR ay luh puh-TEE day-zhuh-NAY'],['Quel est le code wifi ?',"What's the wifi code?",'kel ay luh kod wee-FEE'],
 ['La clé','The key','la KLAY'],['Il fait froid dans la chambre',"It's cold in the room",'eel fay FRWAH dahn la SHAHM-bruh'],['Le chauffage ne marche pas',"The heating isn't working",'luh shoh-FAZH nuh marsh PAH']]},
+{id:"home",name:"Home & routine",sub:"Mornings, bedtime and around the house",c:'#8a5a2b',d:'#5f3d1c',p:[
+["Je me lève à sept heures","I get up at seven","zhuh muh LEV ah set UR"],["Je vais prendre une douche","I'm going to have a shower","zhuh vay PRAHN-druh ewn DOOSH"],["Le petit-déjeuner est prêt","Breakfast is ready","luh puh-tee day-zhuh-NAY ay PRAY"],["La salle de bain est libre ?","Is the bathroom free?","la sal duh BAN ay LEE-bruh"],["Tu peux éteindre la lumière ?","Can you turn off the light?","tew puh ay-TAN-druh la lew-MYAIR"],["Ferme la porte, s'il te plaît","Close the door, please","fairm la PORT seel tuh PLAY"],["Où sont mes clés ?","Where are my keys?","oo sohn may KLAY"],["Je fais la vaisselle","I'll do the washing up","zhuh fay la vay-SELL"],["Je vais me reposer un peu","I'm going to rest a bit","zhuh vay muh ruh-poh-ZAY uhn PUH"],["Je vais me coucher","I'm going to bed","zhuh vay muh koo-SHAY"],["Bonne nuit !","Good night!","bun NWEE"],["Tu as bien dormi ?","Did you sleep well?","tew ah byan dor-MEE"]]},
 {id:"games",name:"Playing games",sub:"Cards, board games and fun",c:'#1f7a5c',d:'#14543f',p:[
 ["On joue ?","Shall we play?","ohn ZHOO"],["C'est à toi","It's your turn","say ah TWAH"],["C'est à moi","It's my turn","say ah MWAH"],["Mélange les cartes","Shuffle the cards","may-LAHNZH lay KART"],["Lance le dé","Roll the dice","lahns luh DAY"],["Quelles sont les règles ?","What are the rules?","kel sohn lay REG-luh"],["Qui gagne ?","Who's winning?","kee GAN-yuh"],["J'ai gagné !","I won!","zhay gan-YAY"],["Tu as perdu !","You lost!","tew ah pair-DEW"],["Tricheur !","Cheat!","tree-SHUR"],["Bien joué !","Well played!","byan zhoo-AY"],["On refait une partie ?","Another game?","ohn ruh-FAY ewn par-TEE"]]},
 {id:"fun",name:"Doing things together",sub:"Outings, photos and plans",c:'#3d5bc2',d:'#2a3f88',p:[
 ["On fait quoi aujourd'hui ?","What shall we do today?","ohn fay KWAH oh-zhoor-DWEE"],["On va se promener ?","Shall we go for a walk?","ohn vah suh prom-NAY"],["On prend une photo ?","Shall we take a photo?","ohn prahn ewn fo-TOH"],["On va au cinéma ?","Shall we go to the cinema?","ohn vah oh see-nay-MAH"],["On va patiner ?","Shall we go ice skating?","ohn vah pa-tee-NAY"],["Tu viens avec nous ?","Are you coming with us?","tew vyan a-VEK NOO"],["Attends-moi !","Wait for me!","a-tahn MWAH"],["Dépêche-toi !","Hurry up!","day-pesh TWAH"],["Je suis fatigué","I'm tired","zhuh swee fa-tee-GAY"],["Il fait froid !","It's cold!","eel fay FRWAH"],["C'était génial !","That was great!","say-TAY zhay-NYAL"],["À demain !","See you tomorrow!","ah duh-MAN"]]},
+{id:"describe",name:"Describing things",sub:"Colours, sizes and compliments",c:'#a8327f',d:'#74225a',p:[
+["Rouge","Red","ROOZH"],["Vert","Green","VAIR"],["Jaune","Yellow","ZHOHN"],["Bleu","Blue","BLUH"],["Noir","Black","NWAHR"],["Blanc","White","BLAHN"],["Grand","Big","GRAHN"],["Petit","Small","puh-TEE"],["Joli","Pretty","zho-LEE"],["C'est très joli","It's very pretty","say tray zho-LEE"],["J'adore ta robe","I love your dress","zha-DOR ta ROB"],["Ma couleur préférée, c'est le bleu","My favourite colour is blue","ma koo-LUR pray-fay-RAY say luh BLUH"]]},
+{id:"weather",name:"Weather",sub:"Sun, rain and snow",c:'#24709e',d:'#184e6f',p:[
+["Quel temps fait-il ?","What's the weather like?","kel tahn fay-TEEL"],["Il fait beau","It's nice weather","eel fay BOH"],["Il fait mauvais","The weather's bad","eel fay moh-VAY"],["Il pleut","It's raining","eel PLUH"],["Il y a du soleil","It's sunny","eel ee ah dew so-LAY"],["Il y a du vent","It's windy","eel ee ah dew VAHN"],["C'est nuageux","It's cloudy","say new-ah-ZHUH"],["Il gèle","It's freezing","eel ZHEL"],["Il va neiger demain","It's going to snow tomorrow","eel vah nay-ZHAY duh-MAN"],["Prends un parapluie","Take an umbrella","prahn uhn pa-ra-PLWEE"],["Il fait moins cinq","It's minus five","eel fay mwan SANK"],["Quel froid !","It's so cold!","kel FRWAH"]]},
+{id:"phone",name:"Phone & messages",sub:"Calls, texts and wifi",c:'#2e6b57',d:'#1f4a3c',p:[
+["Allô, qui est à l'appareil ?","Hello, who's speaking?","a-LOH kee ay ta la-pa-RAY"],["Je t'appelle","I'll call you","zhuh ta-PEL"],["Appelle-moi","Call me","a-pel MWAH"],["C'est quoi ton numéro ?","What's your number?","say KWAH tohn new-may-ROH"],["Envoie-moi un message","Send me a message","ahn-VWAH mwah uhn may-SAZH"],["Envoie-moi la photo","Send me the photo","ahn-VWAH mwah la fo-TOH"],["Tu as le wifi ?","Do you have wifi?","tew ah luh wee-FEE"],["Je dois charger mon téléphone","I need to charge my phone","zhuh dwah shar-ZHAY mohn tay-lay-FON"],["Je ne t'entends pas","I can't hear you","zhuh nuh tahn-TAHN PAH"],["Il n'y a pas de réseau","There's no signal","eel nyah pah duh ray-ZOH"],["On fait un appel vidéo ?","Shall we video call?","ohn fay uhn a-pel vee-day-OH"],["Je te rappelle plus tard","I'll call you back later","zhuh tuh ra-PEL plew TAR"]]},
 {id:'nums',name:'Numbers & time',sub:'Prices, dates and times',c:'#0f8a8a',d:'#085e5e',p:[
 ['Un, deux, trois','One, two, three','uhn, duh, trwah'],['Quatre, cinq, six','Four, five, six','KAT-ruh, sank, sees'],['Sept, huit, neuf, dix','Seven, eight, nine, ten','set, weet, nuhf, dees'],
 ['Vingt','Twenty','van'],['Cinquante','Fifty','san-KAHNT'],['Cent','One hundred','sahn'],['Cinq euros','Five euros','sank uh-ROH'],
 ['Quelle heure est-il ?','What time is it?','kel UR ay-TEEL'],["Aujourd'hui",'Today','oh-zhoor-DWEE'],['Demain','Tomorrow','duh-MAN'],['Le vingt-cinq décembre','25 December','luh vant-SANK day-SAHM-bruh']]},
+{id:"days",name:"Days & dates",sub:"Weekdays, dates and birthdays",c:'#7048b0',d:'#4e3280',p:[
+["Lundi","Monday","lun-DEE"],["Mardi","Tuesday","mar-DEE"],["Mercredi","Wednesday","mair-kruh-DEE"],["Jeudi","Thursday","zhuh-DEE"],["Vendredi","Friday","vahn-druh-DEE"],["Samedi","Saturday","sam-DEE"],["Dimanche","Sunday","dee-MAHNSH"],["Quel jour sommes-nous ?","What day is it today?","kel ZHOOR som-NOO"],["On est le combien ?","What's the date today?","ohn ay luh kohm-BYAN"],["La semaine prochaine","Next week","la suh-MEN pro-SHEN"],["Le mois dernier","Last month","luh mwah dair-NYAY"],["C'est quand, ton anniversaire ?","When is your birthday?","say KAHN tohn a-nee-vair-SAIR"],["On rentre lundi","We go home on Monday","ohn RAHN-truh lun-DEE"]]},
 {id:'help',name:'Help & health',sub:'Just in case',c:'#a3123a',d:'#6e0b27',p:[
 ['Au secours !','Help!','oh suh-KOOR'],["J'ai besoin d'un médecin",'I need a doctor','zhay buh-ZWAN duhn mayd-SAN'],['Où est la pharmacie ?','Where is the pharmacy?','oo ay la far-ma-SEE'],
 ["J'ai mal ici",'It hurts here','zhay MAL ee-SEE'],["J'ai perdu mon passeport","I've lost my passport",'zhay pair-DEW mohn pass-POR'],['Je suis perdu',"I'm lost",'zhuh swee pair-DEW'],
-['Appelez la police !','Call the police!','ap-LAY la po-LEES'],["On m'a volé mon sac",'My bag has been stolen','ohn ma vo-LAY mohn SAK']]}],TIPS:[['La bise','Friends greet with a kiss on each cheek. Let them lead: how many kisses depends on the region!'],['À table !','When the host calls "à table", head straight there. Wait for "bon appétit" before you start.'],['Bonjour !','Always say bonjour when you walk into a shop. It really matters in France.'],['Allez, on y va !',"Come on, let's go! Tap the glowing circle to start."],
+['Appelez la police !','Call the police!','ap-LAY la po-LEES'],["On m'a volé mon sac",'My bag has been stolen','ohn ma vo-LAY mohn SAK']]}],CHEER:{win:[["Bravo !","Well done!","bra-VOH"],["Génial !","Brilliant!","zhay-NYAL"],["Fantastique !","Fantastic!","fahn-tas-TEEK"],["Tu te débrouilles très bien !","You're doing really well!","tew tuh day-BROO-yuh tray BYAN"],["Continue comme ça !","Keep it up!","kohn-tee-NEW kom SAH"],["Super travail !","Great work!","sew-PAIR tra-VYE"],["Excellent travail !","Excellent work!","ek-say-LAHN tra-VYE"],["Tu progresses vite !","You're learning fast!","tew pro-GRESS VEET"]],keep:[["Courage !","Keep going!","koo-RAZH"],["Ne lâche pas !","Don't give up!","nuh LASH pah"],["Tu y es presque !","You're nearly there!","tew ee ay PRESK"]]},TIPS:[['La bise','Friends greet with a kiss on each cheek. Let them lead: how many kisses depends on the region!'],['À table !','When the host calls "à table", head straight there. Wait for "bon appétit" before you start.'],['Bonjour !','Always say bonjour when you walk into a shop. It really matters in France.'],['Allez, on y va !',"Come on, let's go! Tap the glowing circle to start."],
 ['Trop bien !','Great job! Keep your streak going over the holidays.'],['Vin chaud ?','At many markets your mug carries a small deposit. Return it or keep it as a souvenir.'],
-['Bonsoir !','Switch from bonjour to bonsoir from late afternoon.'],["L'addition ?","Waiters won't bring the bill until you ask for it."]],PRAISE:['Très bien !','Parfait !','Bravo !','Super !','Génial !','Excellent !'],ic:{me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',meet:'<circle cx="12" cy="12" r="9"/><path d="M8 14.5c1.5 2 6.5 2 8 0M9 9.5h.01M15 9.5h.01"/>',basics:'<path d="M4 5h16v10H9l-5 4z"/>',noel:'<path d="M12 2 5 12h4l-4 6h14l-4-6h4z"/><path d="M12 18v4"/>',market:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+['Bonsoir !','Switch from bonjour to bonsoir from late afternoon.'],["L'addition ?","Waiters won't bring the bill until you ask for it."]],PRAISE:['Très bien !','Parfait !','Bravo !','Super !','Génial !','Excellent !'],ic:{days:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',weather:'<circle cx="8" cy="8" r="3"/><path d="M8 2v1M2 8h1M3.8 3.8l.7.7M12.2 3.8l-.7.7M7 20h10a4 4 0 0 0 0-8 5 5 0 0 0-9.5 1.5A3.3 3.3 0 0 0 7 20z"/>',describe:'<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11h.01M10 7h.01M15 7h.01"/>',home:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/>',feel:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',family:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7M13 20c0-3 2-5 4-5s4 2 4 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',meet:'<circle cx="12" cy="12" r="9"/><path d="M8 14.5c1.5 2 6.5 2 8 0M9 9.5h.01M15 9.5h.01"/>',basics:'<path d="M4 5h16v10H9l-5 4z"/>',noel:'<path d="M12 2 5 12h4l-4 6h14l-4-6h4z"/><path d="M12 18v4"/>',market:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
 cafe:'<path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',travel:'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/>',
 hotel:'<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10" r="1.5"/>',nums:'<path d="M3 8l2-2v12M9 9a2.5 2.5 0 0 1 5 0c0 3-5 5-5 9h5M17 6h4l-2 4a3 3 0 1 1-2 5"/>',
 help:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',
@@ -466,6 +507,10 @@ $('#langChip').textContent=LG.chip+' ▾';$('#langChip').setAttribute('aria-labe
 $('#langChip').addEventListener('click',()=>choose(null));
 const T=LG.T,TIPS=LG.TIPS,PRAISE=LG.PRAISE,mascot=LG.mascot,WHO=LG.WHO||{};
 T.forEach(t=>t.p.forEach((p,i)=>p.k=t.id+':'+i));
+/* speaker gender: '' = not set (neutral, show both forms), 'm' or 'f' = use that form */
+let GEN='';try{GEN=localStorage.getItem('gender')||''}catch(e){}if(GEN!=='m'&&GEN!=='f')GEN='';
+const VAR=LG.VAR||{};T.forEach(t=>t.p.forEach(p=>{const v=VAR[p[0]];if(!v)return;p.v=v;if(GEN&&v[GEN]){p[0]=v[GEN][0];p[2]=v[GEN][1]}}));
+const gnote=p=>!GEN&&p.v?`<span class="gnote">${['m','f'].map(g=>`${g==='m'?'Man':'Woman'}: <button class="fr" data-fr="${esc(p.v[g][0])}" aria-label="Hear the ${g==='m'?'man':'woman'}'s version, ${esc(p.v[g][0])}">${esc(p.v[g][0])}</button>`).join(' · ')}</span>`:'';
 const allP=T.flatMap(t=>t.p);
 const ic={...LG.ic,gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',check:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'};
 const svgI=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
@@ -557,6 +602,11 @@ const g=Math.min(30,S.dayXp);$('#gBar').style.width=(g/30*100)+'%';$('#gBar').pa
 if(bump)['#sStreak','#sXp'].forEach(s=>{const e=$(s);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})};
 $('#sound').addEventListener('click',()=>{S.sound=!S.sound;save();drawStats();sfx.tap()});
 
+/* speaker gender setting */
+const drawGender=()=>document.querySelectorAll('#gender button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===GEN));
+$('#gender').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.g===GEN)return;try{localStorage.setItem('gender',b.dataset.g)}catch(err){}sfx.tap();
+toast(b.dataset.g?`Phrases will use the ${b.dataset.g==='m'?"man's":"woman's"} form`:"You'll see both forms where they differ");setTimeout(()=>location.reload(),700)});
+drawGender();
 /* calm mode */
 const drawCalm=()=>{const b=$('#calm');b.setAttribute('aria-pressed',calm);b.querySelector('b').textContent=calm?'On':'Off'};
 $('#calm').addEventListener('click',()=>{calm=!calm;try{localStorage.setItem('calm',calm?'1':'0')}catch(e){}document.documentElement.classList.toggle('calm',calm);drawCalm();sfx.tap()});
@@ -596,7 +646,16 @@ $('#path').innerHTML=html;
 const c=ctaInfo(),cta=$('#cta');cta.hidden=!c;if(c)cta.textContent=c.label;
 drawRev();
 const [a,b]=rnd(TIPS);$('#tip').innerHTML=`${esc(a)}<small>${esc(b)}</small>`};
-$('#cta').addEventListener('click',()=>{const c=ctaInfo();if(c){sfx.tap();c.go()}});
+/* glide to the current lesson, give it a bounce, then open it */
+let gliding=false;
+$('#cta').addEventListener('click',()=>{const c=ctaInfo();if(!c||gliding)return;sfx.tap();
+const el=document.querySelector('.node.cur');if(!el){c.go();return}
+gliding=true;const r0=el.getBoundingClientRect(),onScreen=r0.top>80&&r0.bottom<innerHeight-40,quick=still()||onScreen;
+el.scrollIntoView({block:'center',behavior:quick?'auto':'smooth'});
+const arrive=()=>{if(!gliding)return;window.removeEventListener('scrollend',arrive);
+el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+setTimeout(()=>{gliding=false;el.classList.remove('go');const n=ctaInfo();if(n)n.go()},quick?0:420)};
+if(quick)arrive();else{window.addEventListener('scrollend',arrive);setTimeout(arrive,1100)}});
 $('#path').addEventListener('click',e=>{const el=e.target.closest('.node');if(!el)return;const i=+el.dataset.i,nd=NODES[i],st=status(nd),cur=currentIdx();
 if(nd.kind==='gift'){if(st==='ready')openGift(nd.t,el);else if(st==='open')toast(LG.opened);else{shakeEl(el);sfx.no();toast(`Finish all 3 ${nd.t.name} lessons to open this`)}return}
 if(i>cur&&st!=='done'){shakeEl(el);sfx.no();toast('Finish the lessons above first');return}
@@ -662,7 +721,7 @@ startLesson(REV,0,shuf(d).map(p=>mkEx(typeFor(p),p)))};
 let L=null,lastFocus=null,pushed=false;
 const BG=['.top','#learn','#book','footer'];
 const setBg=on=>BG.forEach(s=>{const el=$(s);if(el)el.inert=on});
-const ansBox=p=>`<div class="reveal"><button class="fr" data-fr="${esc(p[0])}" aria-label="Hear ${esc(p[0])}"><span class="gu">${esc(p[0])}</span></button><button class="spk" data-fr="${esc(p[0])}" aria-label="Hear it again">${SPK}</button><span class="rom">${esc(p[2])}</span><span class="en">${esc(p[1])}</span></div>`;
+const ansBox=p=>`<div class="reveal"><button class="fr" data-fr="${esc(p[0])}" aria-label="Hear ${esc(p[0])}"><span class="gu">${esc(p[0])}</span></button><button class="spk" data-fr="${esc(p[0])}" aria-label="Hear it again">${SPK}</button><span class="rom">${esc(p[2])}</span><span class="en">${esc(p[1])}</span>${gnote(p)}</div>`;
 const startLesson=(t,n,q)=>{q=q||makeLesson(t,n);
 if(!L)lastFocus=document.activeElement;
 L={t,n,q,i:0,total:q.length,good:0,right:0,hearts:5,miss:0,combo:0,t0:Date.now(),sel:null,ans:[],state:'answer',missed:new Set(),bonus:0,replay:t.id!=='review'&&(S.done[t.id]||0)>=n};
@@ -750,13 +809,13 @@ else{L.combo=0;L.miss++;L.missed.add(e.p.k);L.hearts--;drawHearts(true);if(L.hea
 grade(e.p,ok);
 feedback(ok)};
 
-const feedback=(ok,soft)=>{const e=L.q[L.i];L.state='feedback';setBar();
+const feedback=(ok,soft)=>{const e=L.q[L.i];L.state='feedback';setBar();const nb=L.q[L.i+1],hide=ok&&e.t==='listen'&&nb&&nb.bonus&&nb.p===e.p;
 ok?sfx.ok():soft?sfx.tap():sfx.no();if(e.p)setTimeout(()=>speak(e.p[0]),ok?250:0);
 if(ok&&L.combo>=3){const c=document.createElement('div');c.className='combo';c.setAttribute('aria-hidden','true');c.textContent=`${L.combo} in a row!`;$('.lesson').append(c);setTimeout(()=>c.remove(),1500)}
-const right=e.p?`<div class="fa">${ok?'':'<span class="lbl">Correct answer</span>'}<span class="fl"><button class="fr" data-fr="${esc(e.p[0])}" aria-label="Hear ${esc(e.p[0])}">${esc(e.p[0])}</button><button class="spk" data-fr="${esc(e.p[0])}" aria-label="Hear it again">${SPK}</button></span><span class="rom">${esc(e.p[2])}</span><span class="en">${esc(e.p[1])}</span></div>`:'<p>All pairs matched.</p>';
+const right=e.p?`<div class="fa">${ok?'':'<span class="lbl">Correct answer</span>'}<span class="fl"><button class="fr" data-fr="${esc(e.p[0])}" aria-label="Hear ${esc(e.p[0])}">${esc(e.p[0])}</button><button class="spk" data-fr="${esc(e.p[0])}" aria-label="Hear it again">${SPK}</button></span><span class="rom">${esc(e.p[2])}</span>${hide?'':`<span class="en">${esc(e.p[1])}</span>${gnote(e.p)}`}</div>`:'<p>All pairs matched.</p>';
 const head=ok?(e.bonus?'Bonus point! +1 XP':rnd(PRAISE)):e.bonus?'Close! No harm done':soft?'No problem, it will come back':LG.wrong;
-$('#sheet').innerHTML=`<div class="sheet ${ok?'ok':'no'}"><div class="in"><h3>${esc(head)}</h3>${right}<button class="b" id="cont">${ok?'Continue':'Got it'}</button></div></div>`;
-$('#sr').textContent=(ok?'Correct. ':soft?'Here it is again: ':'Not quite. The answer is ')+(e.p?`${e.p[0]}, ${e.p[1]}`:'All pairs matched.');
+$('#sheet').innerHTML=`<div class="sheet ${ok?'ok':'no'}"><div class="in"><h3>${esc(head)}</h3>${right}<button class="b" id="cont">${hide?'Bonus question ▸':ok?'Continue':'Got it'}</button></div></div>`;
+$('#sr').textContent=(ok?'Correct. ':soft?'Here it is again: ':'Not quite. The answer is ')+(e.p?(hide?`${e.p[0]}. Bonus question next.`:`${e.p[0]}, ${e.p[1]}`):'All pairs matched.');
 $('#check').hidden=true;$('#cont').addEventListener('click',next);$('#cont').focus({preventScroll:true});
 const sh=$('#sheet .sheet'),lf=$('.lfoot'),extra=sh.offsetHeight-lf.offsetHeight;$('#lbody').style.paddingBottom=(20+Math.max(0,extra))+'px';$('.lesson').classList.add('fb');
 const tgt=$('#lbody .opt.good')||$('#lbody .reveal')||$('#ans');if(tgt)tgt.scrollIntoView({block:'nearest'})};
@@ -769,15 +828,16 @@ if(!rev&&L.n>(S.done[L.t.id]||0))S.done[L.t.id]=L.n;const wasLast=S.last,dayBefo
 const goalNow=dayBefore<30&&S.dayXp>=30;
 sfx.win();
 const title=early?'Out of hearts':rev?(perfect?'Perfect review!':'Review done!'):perfect?'Perfect lesson!':'Lesson complete!';
+const ch=rnd(early?LG.CHEER.keep:LG.CHEER.win);
 const msg=early?'We stopped there, but the lesson still counts. The tricky ones are saved for your next review.':S.last!==wasLast?`${S.streak} day streak! Come back tomorrow to keep it alive.`:rnd(LG.wins);
 const ph=new Map();L.q.slice(0,L.i+1).forEach(x=>(x.p?[x.p]:x.ps||[]).forEach(p=>ph.set(p.k,p)));
 const list=[...ph.values()].sort((a,b)=>L.missed.has(b.k)-L.missed.has(a.k));
 const recap=list.length?`<section class="recap"><h2>In this ${rev?'review':'lesson'}</h2>${list.map(p=>{const m=L.missed.has(p.k);return`<div class="ritem${m?' miss':''}"><button class="spk" data-fr="${esc(p[0])}" aria-label="Hear ${esc(p[0])}">${SPK}</button><span><b class="gu">${esc(p[0])}</b><span class="rom">${esc(p[2])}</span><span class="en">${esc(p[1])}</span></span>${m?'<em>Practise again</em>':''}</div>`}).join('')}</section>`:'';
-$('#layer').insertAdjacentHTML('beforeend',`<div class="end" id="end" role="dialog" aria-modal="true" aria-labelledby="endh"><div class="endin">${mascot()}<h1 id="endh" tabindex="-1">${esc(title)}</h1><p>${esc(msg)}</p>${goalNow?'<p class="goalhit">Daily goal reached! See you tomorrow.</p>':''}
+$('#layer').insertAdjacentHTML('beforeend',`<div class="end" id="end" role="dialog" aria-modal="true" aria-labelledby="endh"><div class="endin">${mascot()}<h1 id="endh" tabindex="-1">${esc(title)}</h1><p class="cheer"><button class="fr" data-fr="${esc(ch[0])}" aria-label="Hear ${esc(ch[0])}"><span class="gu">${esc(ch[0])}</span></button><span class="rom">${esc(ch[2])}</span><span class="en">${esc(ch[1])}</span></p><p>${esc(msg)}</p>${goalNow?'<p class="goalhit">Daily goal reached! See you tomorrow.</p>':''}
 <div class="boxes"><div class="box xp" style="animation-delay:.2s"><b>${L.replay?'Practice XP':'XP earned'}</b><span id="xpn">0</span></div><div class="box" style="--c:var(--fir);animation-delay:.35s"><b>${perfect?'Perfect':'Accuracy'}</b><span>${acc}%</span></div><div class="box" style="--c:#1d6aa8;animation-delay:.5s"><b>Time</b><span>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div></div>${recap}</div>
 <div class="endfoot"><button class="b" id="done">Continue</button></div></div>`);
 let v=0;const cnt=()=>{const el=$('#xpn');if(!el)return;v=Math.min(xp,v+1);el.textContent='+'+v;if(v<xp)setTimeout(cnt,still()?0:45)};setTimeout(cnt,400);
-confetti(goalNow?220:150);if(goalNow)setTimeout(()=>sfx.gift(),700);
+confetti(goalNow?220:150);setTimeout(()=>{if($('#end'))speak(ch[0])},850);if(goalNow)setTimeout(()=>sfx.gift(),700);
 $('#done').addEventListener('click',()=>{closeLesson();drawStats(true);const c=$('.node.cur');if(c)c.scrollIntoView({block:'center',behavior:still()?'auto':'smooth'})});$('#done').focus()};
 
 /* keyboard */
@@ -796,7 +856,7 @@ const at=n.indexOf(qq);if(at>=0)return[ch,map[at],map[at+qq.length-1]+1]}return 
 const hl=(s,q)=>{const f=q&&find(s,q);if(!f)return esc(s);const[ch,a,b]=f;return esc(ch.slice(0,a).join(''))+'<mark>'+esc(ch.slice(a,b).join(''))+'</mark>'+esc(ch.slice(b).join(''))};
 const drawBook=()=>{const q=norm($('#search').value.trim());
 $('#list').innerHTML=T.map(t=>{const rows=t.p.filter(p=>!q||p.slice(0,3).some(s=>find(s,q)));if(!rows.length)return'';
-return `<h2>${esc(t.name)}</h2>`+rows.map(p=>`<div class="item"><b><button class="fr" data-fr="${esc(p[0])}" aria-label="Hear ${esc(p[0])}">${hl(p[0],q)}</button></b><button class="spk" data-k="${p.k}" aria-label="Listen to ${esc(p[0])}">${SPK}</button><span>${hl(p[1],q)}</span><em>${hl(p[2],q)}</em></div>`).join('')}).join('')||'<p>No phrases match that. Try a simpler word.</p>'};
+return `<h2>${esc(t.name)}</h2>`+rows.map(p=>`<div class="item"><b><button class="fr" data-fr="${esc(p[0])}" aria-label="Hear ${esc(p[0])}">${hl(p[0],q)}</button></b><button class="spk" data-k="${p.k}" aria-label="Listen to ${esc(p[0])}">${SPK}</button><span>${hl(p[1],q)}</span><em>${hl(p[2],q)}</em>${gnote(p)}</div>`).join('')}).join('')||'<p>No phrases match that. Try a simpler word.</p>'};
 $('#search').addEventListener('input',drawBook);
 $('#list').addEventListener('click',e=>{const f=e.target.closest('[data-fr]');if(f){talk(f);return}const b=e.target.closest('[data-k]');if(!b)return;const [t,i]=b.dataset.k.split(':');speak(T.find(x=>x.id===t).p[+i][0],false,true)});
 
