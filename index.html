@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Lingo</title>
+<meta name="claude:search" content="Travel Lingo is a playful, game-style language app that starts by asking which language to learn: Gujarati or French for a Christmas trip. Follow a winding path of bite-size lessons with multiple choice, word-tile sentence building, listening and matching pairs, earning XP, keeping a streak and protecting hearts, with a peacock or robin mascot, kites or snow, and confetti. Every word plays recorded audio when tapped, with a pronunciation guide and a searchable phrasebook. Similar to gamified language-learning apps.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1f2a44">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;600;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131516);--ink:light-dark(#1f1d1d,#f2eeea);--soft:light-dark(#777070,#a8a19c);
+--line:light-dark(#e8e1dd,#33373a);--card:light-dark(#ffffff,#1c1f21);--chip:light-dark(#f5f0ed,#24282a);
+--red:#b0186a;--redD:#7a0f49;--fir:#1d7a4c;--firD:#125234;--gold:#f6b81c;--goldD:#c48a00;--ice:light-dark(#eaf5fb,#17242b);
+--okBg:light-dark(#d9f5e3,#153a27);--okInk:light-dark(#11663b,#7fe0a8);--noBg:light-dark(#fde0e3,#4a1820);--noInk:light-dark(#b0122a,#ff9aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,"Baloo Bhai 2","Noto Sans Gujarati",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,.f{font-family:"Baloo Bhai 2",Nunito,sans-serif;line-height:1.1}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+
+/* chunky buttons */
+.b{border:0;border-radius:16px;padding:14px 22px;font-weight:800;font-size:17px;min-height:52px;background:var(--fir);color:#fff;box-shadow:0 5px 0 var(--firD);transition:transform .08s,box-shadow .08s}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 var(--firD)}
+.b:disabled{background:var(--chip);color:var(--soft);box-shadow:0 5px 0 var(--line);cursor:default}
+.b.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.wide{width:100%}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--red);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:6px;min-height:62px}
+.tabs{display:flex;background:rgba(0,0,0,.2);border-radius:999px;padding:4px;margin-right:auto}
+.tabs button{border:0;background:none;color:#fff;font-weight:800;padding:8px 12px;border-radius:999px;min-height:44px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--red)}
+.stat{display:flex;align-items:center;gap:4px;font-weight:800;padding:6px;border-radius:12px;min-height:44px;border:0;background:none;color:#fff}
+.stat svg{width:24px;height:24px}
+.pop{animation:pop .5s}
+@keyframes pop{40%{transform:scale(1.35)}}
+
+/* home */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding:30px 0 30px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center;position:relative}
+.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.05;margin:6px 0 8px}
+.hero p{margin:0;opacity:.92}
+.mascot{width:120px;height:120px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.wing{transform-box:fill-box;transform-origin:50% 10%;animation:flap 2.6s ease-in-out infinite}
+@keyframes flap{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(30deg)}}
+.lights{position:absolute;inset:0 0 auto 0;width:100%;height:36px}
+.lights ellipse{animation:tw 1.6s infinite alternate}
+@keyframes tw{to{opacity:.45}}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,420px)}}
+.bubble{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin:18px 0 0;font-weight:800}
+.bubble small{display:block;color:var(--soft);font-weight:600;font-size:15px}
+.goal{display:flex;gap:12px;align-items:center;background:var(--ice);border-radius:18px;padding:14px;margin-top:14px}
+.goal .gbar{flex:1;height:14px;background:var(--line);border-radius:9px;overflow:hidden}
+.goal .gbar i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .8s cubic-bezier(.3,1.4,.5,1)}
+
+.unit{margin:28px 0 6px;border-radius:18px;padding:16px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.unit h2{margin:0;font-size:22px;line-height:1.1}.unit p{margin:2px 0 0;font-size:15px;opacity:.9}
+.unit .cnt{font-weight:800;font-size:14px;background:rgba(0,0,0,.2);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.path{display:flex;flex-direction:column;align-items:center;gap:22px;padding:46px 0 6px}
+.node{position:relative;width:78px;height:78px;transform:translateX(calc(var(--o)*min(70px,17vw)))}
+.node button{width:78px;height:78px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--c);box-shadow:0 7px 0 var(--d);transition:transform .1s,box-shadow .1s}
+.node button:active{transform:translateY(5px);box-shadow:0 2px 0 var(--d)}
+.node svg.ic{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.node.lock button{background:var(--chip);box-shadow:0 7px 0 var(--line)}.node.lock svg.ic{stroke:var(--soft)}
+.node.done button{background:var(--gold);box-shadow:0 7px 0 var(--goldD)}
+.node.cur::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:5px solid var(--c);opacity:.35;animation:pulse 1.6s infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.15}}
+.start{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:16px;background:var(--card);color:var(--c);border:2px solid var(--line);font-weight:800;border-radius:12px;padding:5px 12px;white-space:nowrap;animation:hop 1.2s ease-in-out infinite;font-size:15px;z-index:1}
+.start::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
+@keyframes hop{50%{transform:translate(-50%,-6px)}}
+.node.gift.open button{background:var(--chip);box-shadow:0 7px 0 var(--line)}.node.gift.open svg.ic{stroke:var(--soft)}
+.node.gift.ready button{background:var(--gold);box-shadow:0 7px 0 var(--goldD);animation:wobble 1.4s infinite}
+@keyframes wobble{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-12deg)}80%{transform:rotate(10deg)}90%{transform:rotate(-6deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.node.shake{animation:none}.node.shake button{animation:shake .4s}
+
+/* lesson */
+.lesson{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;animation:rise .35s ease-out}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.lhead{display:flex;align-items:center;gap:12px;padding:14px 16px;max-width:680px;width:100%;margin:0 auto}
+.x{border:0;background:none;width:44px;height:44px;border-radius:12px;color:var(--soft);font-size:30px;line-height:1}
+.lbar{flex:1;height:18px;background:var(--chip);border-radius:99px;overflow:hidden}
+.lbar i{display:block;height:100%;width:0;background:var(--fir);border-radius:99px;transition:width .5s cubic-bezier(.3,1.4,.5,1);position:relative}
+.lbar i::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:4px;border-radius:9px;background:rgba(255,255,255,.35)}
+.hearts{display:flex;align-items:center;gap:4px;font-weight:800;color:var(--red)}
+.hearts svg{width:28px;height:28px}
+.combo{position:absolute;left:50%;bottom:200px;transform:translateX(-50%);background:var(--gold);color:#3b2600;font-weight:800;border-radius:999px;padding:6px 16px;animation:comboIn 1.4s forwards;z-index:3;white-space:nowrap}
+@keyframes comboIn{0%{transform:translate(-50%,-10px) scale(.4);opacity:0}15%{transform:translate(-50%,0) scale(1.1);opacity:1}25%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-20px)}}
+.lbody{flex:1;overflow:auto;width:100%;max-width:680px;margin:0 auto;padding:10px 16px 20px}
+.ex{animation:slideIn .35s ease-out}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}}
+.ex h2{font-size:clamp(22px,5vw,28px);margin:4px 0 16px;line-height:1.15}
+.prompt{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.prompt .m{width:84px;height:84px;flex:none}
+.say{position:relative;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.say::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:var(--line);border-left:0}
+.spk{border:0;background:var(--fir);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;box-shadow:0 4px 0 var(--firD);flex:none}
+.spk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--firD)}
+.spk svg{width:24px;height:24px;fill:#fff}
+.spk.big{width:120px;height:96px;border-radius:24px;margin:10px auto 24px;box-shadow:0 7px 0 var(--firD)}
+.spk.big svg{width:54px;height:54px}
+.opts{display:grid;gap:10px}
+.rom{display:block;font-size:14px;font-weight:700;color:var(--soft);line-height:1.2;margin-top:2px}
+.say .rom{font-size:15px}.sheet .rom{color:inherit;opacity:.85;display:inline}
+.tile{display:flex;flex-direction:column;align-items:center;line-height:1.15;padding:6px 12px}.tile .rom{font-size:12px;margin:0}.tile.used .rom{visibility:hidden}
+.gu{font-size:1.15em}
+.kites{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.kites svg{position:absolute;width:42px;height:70px;animation:drift ease-in-out infinite alternate;opacity:.9}
+@keyframes drift{to{transform:translate(18px,-14px) rotate(9deg)}}
+.fr{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:inherit;cursor:pointer;text-decoration:underline dotted 2px;text-underline-offset:6px}
+.fr:hover{text-decoration-style:solid}
+.fr.talk{animation:pop .4s}
+.orow{display:flex;gap:8px;align-items:center}.orow .opt{flex:1}
+.sheet .spk{display:inline-grid;vertical-align:middle;margin-left:6px;width:40px;height:40px}.sheet .spk svg{width:22px;height:22px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;font-weight:700;min-height:58px;box-shadow:0 4px 0 var(--line);animation:popIn .3s backwards}
+.opt kbd{font:800 13px Nunito,sans-serif;border:2px solid var(--line);border-radius:8px;padding:1px 7px;color:var(--soft)}
+.opt[aria-pressed=true]{border-color:#2a8fd6;background:light-dark(#e3f2fd,#14293a);box-shadow:0 4px 0 #2a8fd6}
+.opt.good{border-color:var(--fir);background:var(--okBg);box-shadow:0 4px 0 var(--fir)}
+.opt.bad{border-color:var(--red);background:var(--noBg);box-shadow:0 4px 0 var(--red)}
+@keyframes popIn{from{transform:scale(.85);opacity:0}}
+.ans{min-height:122px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:8px 0;background:repeating-linear-gradient(transparent 0 58px,var(--line) 58px 60px)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700;min-height:48px;box-shadow:0 4px 0 var(--line);animation:popIn .22s}
+.tile.used{color:transparent;background:var(--chip);box-shadow:none;pointer-events:none}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.match .opt{justify-content:center;text-align:center;min-height:64px}
+.match .opt.gone{opacity:.35;box-shadow:none;pointer-events:none;transition:opacity .4s}
+.lfoot{border-top:2px solid var(--line);padding:16px;position:relative;min-height:86px}
+.lfoot .in{max-width:680px;margin:0 auto}
+.sheet{position:absolute;inset:auto 0 0 0;padding:16px 16px 18px;animation:up .28s ease-out}
+.sheet.ok{background:var(--okBg);color:var(--okInk)}.sheet.no{background:var(--noBg);color:var(--noInk)}
+.sheet h3{margin:0 0 4px;font-size:24px}
+.sheet p{margin:0 0 12px;font-weight:700}
+.sheet .b{width:100%}
+.sheet.no .b{background:var(--red);box-shadow:0 5px 0 var(--redD)}
+@keyframes up{from{transform:translateY(100%)}}
+
+/* end screens */
+.end{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px;animation:rise .4s}
+.end h1{font-size:clamp(30px,7vw,42px);margin:0;color:var(--goldD);line-height:1.1}
+.end p{margin:0;max-width:40ch}
+.end .mascot{width:150px;height:150px;animation:jump .9s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px) rotate(6deg)}60%{transform:translateY(-26px) rotate(-6deg)}}
+.boxes{display:flex;gap:10px;margin:12px 0 18px;flex-wrap:wrap;justify-content:center}
+.box{border:3px solid var(--c);border-radius:16px;min-width:100px;overflow:hidden;animation:popIn .4s backwards}
+.box b{display:block;background:var(--c);color:#fff;font-size:13px;padding:4px 8px}
+.box span{display:block;font:700 26px "Baloo Bhai 2",sans-serif;padding:8px;color:var(--c)}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:800;border-radius:14px;padding:12px 18px;z-index:50;animation:tin .25s;max-width:calc(100% - 32px);text-align:center}
+@keyframes tin{from{opacity:0;transform:translate(-50%,20px)}}
+
+/* phrasebook */
+.search{width:100%;font-size:16px;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:var(--card);margin-top:18px;min-height:48px}
+.book h2{font-size:24px;margin:26px 0 6px;color:var(--red)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.item b{font-size:18px}.item span{color:var(--soft);font-size:15px}.item em{color:var(--fir);font-style:normal;font-weight:800;font-size:14px}
+.item .spk{grid-row:span 3}
+footer{background:var(--fir);color:#fff;padding:20px 0;font-size:15px;margin-top:40px}
+footer b{color:var(--gold)}
+
+
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,420px)}}
+.lights ellipse{animation:tw 1.6s infinite alternate}@keyframes tw{to{opacity:.45}}
+.langbtn{border:0;background:rgba(0,0,0,.22);color:#fff;font-weight:800;border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;margin-bottom:6px}
+#picker{display:none}
+.picking #picker{display:block}.picking .top,.picking #learn,.picking #book,.picking footer{display:none!important}
+.phead{background:#1f2a44;color:#fff;padding:52px 0 46px}.phead h1{font-size:clamp(34px,8vw,52px);margin:0 0 6px}.phead p{margin:0;font-size:20px;opacity:.92}
+.cards{display:grid;gap:18px;margin-top:-26px}
+.lcard{display:flex;gap:14px;align-items:center;text-align:left;border:0;color:#fff;border-radius:22px;padding:18px;box-shadow:0 7px 0 var(--d);transition:transform .1s,box-shadow .1s;animation:popIn .4s backwards}
+.lcard:nth-child(2){animation-delay:.1s}
+.lcard:active{transform:translateY(5px);box-shadow:0 2px 0 var(--d)}
+.lcard .lm{width:96px;height:96px;flex:none;animation:bob 2.6s ease-in-out infinite}
+.lcard>span{display:grid;gap:2px}.lcard strong{font:800 26px/1.1 "Baloo Bhai 2",Nunito,sans-serif}.lcard .nat{opacity:.8;font-weight:700}
+.lcard>span>span{font-size:15px;opacity:.92}.lcard em{font-style:normal;font-weight:800;font-size:14px;background:rgba(0,0,0,.2);border-radius:999px;padding:2px 10px;justify-self:start;margin-top:6px}
+.pnote{color:var(--soft);margin-top:24px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="tabs" role="group" aria-label="View"><button data-v="learn" aria-pressed="true">Learn</button><button data-v="book" aria-pressed="false">Phrasebook</button></div>
+  <span class="stat" title="Day streak" id="sStreak"></span>
+  <span class="stat" title="Total XP" id="sXp"></span>
+  <span id="ttsSlot" hidden style="width:40px;height:40px;display:inline-block"></span>
+  <button class="stat" id="sound" aria-label="Sound on" title="Sound"></button>
+</div></div>
+
+<section id="learn">
+  <div class="hero">
+    <svg class="lights" style="height:34px" id="lights" aria-hidden="true"></svg>
+    <div class="kites" id="deco" aria-hidden="true"></div>
+    <div class="wrap">
+      <div><button class="langbtn" id="langBtn">← Change language</button><h1 id="heroTitle">Travel Lingo</h1><p id="heroBlurb"></p></div>
+      <div id="heroMascot"></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="bubble" id="tip"></div>
+    <div class="goal"><strong class="f">Daily goal</strong><div class="gbar"><i id="gBar" style="width:0"></i></div><strong id="gTxt">0/30 XP</strong></div>
+    <div id="path"></div>
+  </div>
+</section>
+
+<section id="book" class="book wrap" hidden>
+  <input class="search" id="search" type="search" placeholder="Search English or Gujarati, e.g. thank you, water, kem" aria-label="Search phrases">
+  <div id="list"></div>
+</section>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<section id="picker"><header class="phead"><div class="wrap"><h1>Travel Lingo</h1><p>Which language do you want to learn?</p></div></header><div class="cards wrap" id="cards"></div><div class="wrap pnote"><p>Five-minute lessons, word games and recorded audio. Each language keeps its own progress, and you can switch any time.</p></div></section>
+
+<div id="layer"></div>
+<canvas id="fx" hidden></canvas>
+
+<script>
+{
+const LANGS={
+gu:{code:'gu',hash:'gujarati',name:'Gujarati',native:'ગુજરાતી',color:'#b0186a',dark:'#7a0f49',speech:'gu-IN',tts:'gu',voice:/^gu/i,audio:'gu/audio.json',
+title:'Learn Gujarati',blurb:'Five-minute lessons to greet the family, talk at the dinner table, find your way and wish everyone well. Tap any Gujarati word to hear it.',
+pick:'Greetings, family, food, getting around and festival wishes',search:'Search English or Gujarati, e.g. thank you, water, kem',
+footer:'Emergency anywhere in India: <b>112</b> (also 108 for an ambulance).',credit:"Gujarati voice generated with Meta's MMS text-to-speech model (CC BY-NC 4.0).",
+mascotName:'Mor the peacock',howSay:'How do you say this in Gujarati?',write:'Write this in Gujarati',wrong:'Not quite…',gift:'Bhet! A gift! +20 XP',opened:'Already opened. Saras!',
+wins:['Tame Gujarati bolo chho! You speak Gujarati!','Shaabaash! Well done!','Baa would be proud!'],decoClass:'kites',
+T:[
+{id:'greet',name:'Greetings',sub:'Hello, thank you, goodbye',c:'#b0186a',d:'#7a0f49',p:[
+['નમસ્તે','Hello','namaste'],['કેમ છો?','How are you?','kem chho?'],['મજામાં',"I'm fine",'majaa-maa'],
+['આવજો','Goodbye','aav-jo'],['આભાર','Thank you','aa-bhaar'],['હા / ના','Yes / No','haa / naa'],
+['માફ કરજો','Sorry / excuse me','maaf karjo'],['તમારું નામ શું છે?','What is your name?','tamaaru naam shu chhe?'],
+['મારું નામ … છે','My name is …','maaru naam … chhe'],['મને ગુજરાતી નથી આવડતું',"I don't speak Gujarati",'mane gujaraati nathi aavadtu'],
+['ધીમે બોલો','Please speak slowly','dheeme bolo'],['ફરી મળીશું','See you again','fari malishu'],['જય શ્રી કૃષ્ણ','A common Gujarati greeting','jay shree krishna']]},
+{id:'family',name:'Family',sub:'Who is who at home',c:'#0e7c86',d:'#095860',p:[
+['પરિવાર','Family','parivaar'],['મમ્મી','Mum','mummy'],['પપ્પા','Dad','pappa'],['બા',"Grandma (dad's mother)",'baa'],
+['દાદા',"Grandad (dad's father)",'daadaa'],['નાના',"Grandad (mum's father)",'naanaa'],['નાની',"Grandma (mum's mother)",'naani'],
+['ભાઈ','Brother','bhaai'],['બહેન','Sister','ben'],['કાકા',"Uncle (dad's brother)",'kaakaa'],['મામા',"Uncle (mum's brother)",'maamaa'],
+['માસી',"Aunt (mum's sister)",'maasi'],['ફોઈ',"Aunt (dad's sister)",'foi'],['આ મારી બહેન છે','This is my sister','aa maari ben chhe']]},
+{id:'food',name:'Food & eating',sub:'At the table',c:'#d9731a',d:'#9c4f0c',p:[
+['જમવાનું તૈયાર છે','Food is ready','jamvaanu taiyaar chhe'],['મને ભૂખ લાગી છે',"I'm hungry",'mane bhookh laagi chhe'],
+['મને તરસ લાગી છે',"I'm thirsty",'mane taras laagi chhe'],['થોડું પાણી આપશો?','Could I have some water?','thodu paani aapsho?'],
+['ચા','Tea','chaa'],['બહુ સરસ છે!',"It's really good!",'bahu saras chhe!'],['થોડું વધારે','A little more','thodu vadhaare'],
+['બસ, હવે નહીં','Enough, no more','bas, have nahi'],['તીખું છે',"It's spicy",'teekhu chhe'],['ગળ્યું','Sweet','galyu'],
+['રોટલી, દાળ, ભાત, શાક','Chapati, dal, rice, curry','rotli, daal, bhaat, shaak'],['હું શાકાહારી છું',"I'm vegetarian",'hu shaakaahaari chhu']]},
+{id:'out',name:'Out and about',sub:'Shops, directions, rickshaws',c:'#2a7fc0',d:'#185785',p:[
+['આ કેટલાનું છે?','How much is this?','aa ketlaanu chhe?'],['બહુ મોંઘું છે',"It's too expensive",'bahu monghu chhe'],
+['બાથરૂમ ક્યાં છે?','Where is the toilet?','baathroom kyaa chhe?'],['ડાબે','On the left','daabe'],['જમણે','On the right','jamne'],
+['સીધા જાઓ','Go straight on','seedhaa jaao'],['કેટલું દૂર છે?','How far is it?','ketlu door chhe?'],['મને મદદ કરશો?','Can you help me?','mane madad karsho?'],
+['ઠીક છે','OK','theek chhe'],['ચાલો, જઈએ',"Come on, let's go",'chaalo, jaiye'],['રિક્ષા','Rickshaw','riksha']]},
+{id:'nums',name:'Numbers & time',sub:'Money, days and times',c:'#6a4fb3',d:'#463380',p:[
+['એક, બે, ત્રણ','One, two, three','ek, be, tran'],['ચાર, પાંચ, છ','Four, five, six','chaar, paanch, chha'],['સાત, આઠ, નવ, દસ','Seven, eight, nine, ten','saat, aath, nav, das'],
+['વીસ','Twenty','vees'],['પચાસ','Fifty','pachaas'],['સો','One hundred','so'],['સો રૂપિયા','A hundred rupees','so rupiyaa'],
+['કેટલા વાગ્યા?','What time is it?','ketlaa vaagyaa?'],['આજે','Today','aaje'],['કાલે','Tomorrow (or yesterday)','kaale'],['સવાર / સાંજ','Morning / evening','savaar / saanj']]},
+{id:'fest',name:'Celebrations',sub:'Wishes and festivals',c:'#c8162f',d:'#8f0c1f',p:[
+['નાતાલની શુભેચ્છા','Merry Christmas','naataalni shubhechchhaa'],['નવા વર્ષની શુભેચ્છા','Happy New Year','navaa varshni shubhechchhaa'],
+['સાલ મુબારક','Happy Gujarati New Year','saal mubaarak'],['દિવાળીની શુભેચ્છા','Happy Diwali','divaalini shubhechchhaa'],
+['જન્મદિવસની શુભેચ્છા','Happy birthday','janmadivasni shubhechchhaa'],['અભિનંદન','Congratulations','abhinandan'],['તમને પણ','Same to you','tamne pan'],
+['પતંગ','Kite','patang'],['ઉત્તરાયણ','Kite festival (14 January)','uttaraayan'],['કાપ્યો છે!','Got it! (when you cut a rival kite)','kaapyo chhe!'],
+['ગરબા','Garba (the Navratri dance)','garbaa'],['મીઠાઈ','Sweets','meethaai']]}],TIPS:[['Kem chho? કેમ છો?','Reply majaa-maa (I\'m fine). It\'s the everyday "how are you".'],['Ben and bhai','Gujaratis add -ben (sister) or -bhai (brother) to names to be polite, like Priya-ben or Raj-bhai.'],
+['Aav-jo આવજો','Goodbye literally means "please come again".'],['Bas! બસ!','Relatives will keep serving you. "Bas, have nahi" means enough, no more.'],
+['Uttarayan ઉત્તરાયણ','On 14 January everyone flies kites from the rooftops and eats undhiyu and chikki.'],['Jay Shree Krishna','Many Gujarati families greet each other with this instead of namaste.']],PRAISE:['Shaabaash! શાબાશ!','Saras! સરસ!','Khoob saras! ખૂબ સરસ!','Wah! વાહ!','Ekdam barabar! એકદમ બરાબર!'],ic:{greet:'<path d="M4 5h16v10H9l-5 4z"/>',family:'<circle cx="8" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-7 6-7s6 3 6 7M13 20c0-3 2-5 4-5s4 2 4 5"/>',
+food:'<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/>',out:'<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+nums:'<path d="M3 8l2-2v12M9 9a2.5 2.5 0 0 1 5 0c0 3-5 5-5 9h5M17 6h4l-2 4a3 3 0 1 1-2 5"/>',fest:'<path d="M12 2l7 8-7 9-7-9z"/><path d="M12 2v17M5 10h14M12 19c-1 2 1 2 0 3"/>',
+gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',
+check:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'},
+mascot:(cls='mascot')=>`<svg class="${cls}" viewBox="-8 -3 116 103" role="img" aria-label="Mor the peacock"><ellipse cx="50" cy="24" rx="10" ry="24" transform="rotate(-64 50 62)" fill="#0e8a6e"/><circle cx="50" cy="8" r="6" transform="rotate(-64 50 62)" fill="#f6b81c"/><circle cx="50" cy="8" r="3.5" transform="rotate(-64 50 62)" fill="#1f3fb0"/><ellipse cx="50" cy="24" rx="10" ry="24" transform="rotate(-32 50 62)" fill="#0e8a6e"/><circle cx="50" cy="8" r="6" transform="rotate(-32 50 62)" fill="#f6b81c"/><circle cx="50" cy="8" r="3.5" transform="rotate(-32 50 62)" fill="#1f3fb0"/><ellipse cx="50" cy="24" rx="10" ry="24" transform="rotate(0 50 62)" fill="#0e8a6e"/><circle cx="50" cy="8" r="6" transform="rotate(0 50 62)" fill="#f6b81c"/><circle cx="50" cy="8" r="3.5" transform="rotate(0 50 62)" fill="#1f3fb0"/><ellipse cx="50" cy="24" rx="10" ry="24" transform="rotate(32 50 62)" fill="#0e8a6e"/><circle cx="50" cy="8" r="6" transform="rotate(32 50 62)" fill="#f6b81c"/><circle cx="50" cy="8" r="3.5" transform="rotate(32 50 62)" fill="#1f3fb0"/><ellipse cx="50" cy="24" rx="10" ry="24" transform="rotate(64 50 62)" fill="#0e8a6e"/><circle cx="50" cy="8" r="6" transform="rotate(64 50 62)" fill="#f6b81c"/><circle cx="50" cy="8" r="3.5" transform="rotate(64 50 62)" fill="#1f3fb0"/><path d="M43 88v8M57 88v8M39 96h8M53 96h8" stroke="#e8a317" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="50" cy="68" rx="19" ry="22" fill="#1f5fd6"/><ellipse class="wing" cx="35" cy="70" rx="7" ry="14" fill="#1847a8"/><ellipse cx="65" cy="70" rx="7" ry="14" fill="#1847a8"/>
+<path d="M50 30l-4-12M50 30V16M50 30l4-12" stroke="#1f5fd6" stroke-width="2"/><circle cx="46" cy="17" r="2.5" fill="#1f5fd6"/><circle cx="50" cy="15" r="2.5" fill="#1f5fd6"/><circle cx="54" cy="17" r="2.5" fill="#1f5fd6"/>
+<circle cx="50" cy="42" r="15" fill="#1f5fd6"/>
+<circle cx="44" cy="40" r="5.5" fill="#fff"/><circle cx="45" cy="41" r="3" fill="#1d1a1a"/><circle cx="46" cy="40" r="1" fill="#fff"/>
+<circle cx="56" cy="40" r="5.5" fill="#fff"/><circle cx="57" cy="41" r="3" fill="#1d1a1a"/><circle cx="58" cy="40" r="1" fill="#fff"/>
+<path d="M46 47h8l-4 6z" fill="#f6b81c"/><circle cx="38" cy="48" r="3" fill="#ff8fb1" opacity=".7"/><circle cx="62" cy="48" r="3" fill="#ff8fb1" opacity=".7"/></svg>`,
+lights:()=>{const svg=$('#lights'),w=svg.clientWidth||600,n=Math.max(8,Math.round(w/34));let d='M0 3',b='';const cs=['#f6b81c','#fff','#0e8a6e','#ff7a1a','#2a7fc0'];
+for(let i=0;i<n;i++){const x0=i*w/n,x1=(i+1)*w/n,m=(x0+x1)/2;d+=` Q${m} 10 ${x1} 3`;b+=`<path d="M${x0+3} ${4+Math.sin(i)}L${x1-3} ${4+Math.sin(i)}L${m} 30z" fill="${cs[i%5]}"/>`}
+svg.innerHTML=`<path d="${d}" fill="none" stroke="#5a0a35" stroke-width="2"/>${b}`},
+deco:()=>[[66,58,'#f6b81c'],[93,30,'#2a7fc0'],[88,70,'#0e8a6e'],[60,14,'#ff7a1a']].map(([x,y,c],i)=>`<svg viewBox="0 0 30 50" style="left:${x}%;top:${y}%;animation-duration:${3+i*.7}s;animation-delay:${-i}s"><path d="M15 1 28 15 15 30 2 15z" fill="${c}"/><path d="M15 1v29M2 15h26" stroke="rgba(0,0,0,.25)"/><path d="M15 30c-4 4 4 6 0 10s3 6 0 9" fill="none" stroke="${c}" stroke-width="1.5"/></svg>`).join('')},
+fr:{code:'fr',hash:'french',name:'French',native:'Français',color:'#c8162f',dark:'#8f0c1f',speech:'fr-FR',tts:'fr-FR',voice:/^fr/i,audio:'fr/audio.json',
+title:'French for a Christmas trip',blurb:'Five-minute lessons that get you ordering vin chaud, finding the station and wishing everyone Joyeux Noël.',
+pick:'Christmas markets, cafés, travel, hotels and greetings',search:'Search English or French, e.g. bill, toilets, merci',
+footer:'Emergency anywhere in France: <b>112</b> (also 15 ambulance, 17 police, 18 fire). Pharmacies show a green cross, and one nearby is always open late as the <i>pharmacie de garde</i>.',
+credit:'French voice generated with Piper from the SIWIS dataset (CC BY 4.0).',
+mascotName:'Pip the robin',howSay:'How do you say this in French?',write:'Write this in French',wrong:'Pas tout à fait…',gift:'Cadeau ! +20 XP',opened:'Already opened. Joyeux Noël!',
+wins:['Tu parles français !','Bien joué !','Le Père Noël est impressionné !'],decoClass:'snow',
+T:[
+{id:'basics',name:'Essentials',sub:'Hello, please, thank you',c:'#1d7a4c',d:'#125234',p:[
+['Bonjour','Hello / good day','bon-ZHOOR'],['Bonsoir','Good evening','bon-SWAHR'],['Au revoir','Goodbye','oh ruh-VWAHR'],
+["S'il vous plaît",'Please','seel voo PLAY'],['Merci beaucoup','Thank you very much','mair-SEE boh-KOO'],['Excusez-moi','Excuse me','ex-kew-zay MWAH'],
+['Pardon','Sorry','par-DOHN'],['Oui / Non','Yes / No','wee / nohn'],['Je ne comprends pas',"I don't understand",'zhuh nuh kom-PRAHN pah'],
+['Parlez-vous anglais ?','Do you speak English?','par-lay voo ahn-GLAY'],["Plus lentement, s'il vous plaît",'More slowly, please','plew lahnt-MAHN seel voo PLAY'],['Je voudrais…','I would like…','zhuh voo-DRAY']]},
+{id:'noel',name:'Christmas',sub:'Greetings and festive words',c:'#c8162f',d:'#8f0c1f',p:[
+['Joyeux Noël !','Merry Christmas!','zhwah-yuh no-EL'],['Bonnes fêtes !','Happy holidays!','bun FET'],['Bonne année !','Happy New Year!','bun ah-NAY'],
+['Le marché de Noël','The Christmas market','luh mar-SHAY duh no-EL'],['Le sapin de Noël','The Christmas tree','luh sa-PAN duh no-EL'],['Le vin chaud','Mulled wine','luh van SHOH'],
+['Le Père Noël','Father Christmas','luh pair no-EL'],['Un cadeau','A present','uhn ka-DOH'],['La bûche de Noël','Yule log cake','la BOOSH duh no-EL'],
+['Le réveillon',"The big Christmas Eve dinner",'luh ray-vay-YOHN'],['Les illuminations','The Christmas lights','layz ee-loo-mee-na-SYOHN'],['Il neige !',"It's snowing!",'eel NEZH']]},
+{id:'market',name:'At the market',sub:'Prices, gifts and tasting',c:'#d9731a',d:'#9c4f0c',p:[
+["C'est combien ?",'How much is it?','say kom-BYAN'],['Je regarde seulement',"I'm just looking",'zhuh ruh-GARD surl-MAHN'],['Je prends ça',"I'll take this",'zhuh prahn SAH'],
+['Vous acceptez la carte ?','Do you take card?','vooz ak-sep-TAY la KART'],["Deux vins chauds, s'il vous plaît",'Two mulled wines, please','duh van SHOH seel voo PLAY'],
+["C'est pour offrir","It's a gift",'say poor oh-FREER'],['Je peux goûter ?','Can I try a taste?','zhuh puh goo-TAY'],["Un sac, s'il vous plaît",'A bag, please','uhn SAK seel voo PLAY'],
+["C'est trop cher","It's too expensive",'say troh SHAIR'],["C'est magnifique !","It's beautiful!",'say man-yee-FEEK']]},
+{id:'cafe',name:'Café & food',sub:'Order, pay and say thanks',c:'#8a4b2a',d:'#5c2f17',p:[
+["Une table pour deux, s'il vous plaît",'A table for two, please','ewn TAH-bluh poor DUH'],["La carte, s'il vous plaît",'The menu, please','la KART seel voo PLAY'],
+['Un café','An espresso','uhn ka-FAY'],['Un chocolat chaud','A hot chocolate','uhn sho-ko-LAH SHOH'],['Un verre de vin rouge','A glass of red wine','uhn vair duh van ROOZH'],
+["Une carafe d'eau",'A jug of tap water','ewn ka-RAF DOH'],["L'addition, s'il vous plaît",'The bill, please','la-dee-SYOHN seel voo PLAY'],
+['Je suis végétarien',"I'm vegetarian",'zhuh swee vay-zhay-ta-RYAN'],['Je suis allergique aux noix',"I'm allergic to nuts",'zhuh swee al-air-ZHEEK oh NWAH'],["C'était délicieux",'That was delicious','say-TAY day-lee-SYUH']]},
+{id:'travel',name:'Getting around',sub:'Trains, buses and directions',c:'#2a7fc0',d:'#185785',p:[
+['Où est la gare ?','Where is the train station?','oo ay la GAR'],['Où sont les toilettes ?','Where are the toilets?','oo sohn lay twa-LET'],
+['Un billet pour Paris','A ticket to Paris','uhn bee-YAY poor pa-REE'],['Un aller-retour','A return ticket','uhn al-AY ruh-TOOR'],
+['À gauche','On the left','ah GOHSH'],['À droite','On the right','ah DRWAHT'],['Tout droit','Straight on','too DRWAH'],
+["C'est loin ?",'Is it far?','say LWAN'],["L'arrêt de bus",'The bus stop','la-RAY duh BOOS'],["L'aéroport",'The airport','la-ay-ro-POR']]},
+{id:'hotel',name:'Hotel',sub:'Check in and get comfy',c:'#6a4fb3',d:'#463380',p:[
+["J'ai une réservation",'I have a booking','zhay ewn ray-zair-va-SYOHN'],['Au nom de…','In the name of…','oh NOHN duh'],['Pour trois nuits','For three nights','poor trwah NWEE'],
+['À quelle heure est le petit-déjeuner ?','What time is breakfast?','ah kel UR ay luh puh-TEE day-zhuh-NAY'],['Quel est le code wifi ?',"What's the wifi code?",'kel ay luh kod wee-FEE'],
+['La clé','The key','la KLAY'],['Il fait froid dans la chambre',"It's cold in the room",'eel fay FRWAH dahn la SHAHM-bruh'],['Le chauffage ne marche pas',"The heating isn't working",'luh shoh-FAZH nuh marsh PAH']]},
+{id:'nums',name:'Numbers & time',sub:'Prices, dates and times',c:'#0f8a8a',d:'#085e5e',p:[
+['Un, deux, trois','One, two, three','uhn, duh, trwah'],['Quatre, cinq, six','Four, five, six','KAT-ruh, sank, sees'],['Sept, huit, neuf, dix','Seven, eight, nine, ten','set, weet, nuhf, dees'],
+['Vingt','Twenty','van'],['Cinquante','Fifty','san-KAHNT'],['Cent','One hundred','sahn'],['Cinq euros','Five euros','sank uh-ROH'],
+['Quelle heure est-il ?','What time is it?','kel UR ay-TEEL'],["Aujourd'hui",'Today','oh-zhoor-DWEE'],['Demain','Tomorrow','duh-MAN'],['Le vingt-cinq décembre','25 December','luh vant-SANK day-SAHM-bruh']]},
+{id:'help',name:'Help & health',sub:'Just in case',c:'#a3123a',d:'#6e0b27',p:[
+['Au secours !','Help!','oh suh-KOOR'],["J'ai besoin d'un médecin",'I need a doctor','zhay buh-ZWAN duhn mayd-SAN'],['Où est la pharmacie ?','Where is the pharmacy?','oo ay la far-ma-SEE'],
+["J'ai mal ici",'It hurts here','zhay MAL ee-SEE'],["J'ai perdu mon passeport","I've lost my passport",'zhay pair-DEW mohn pass-POR'],['Je suis perdu',"I'm lost",'zhuh swee pair-DEW'],
+['Appelez la police !','Call the police!','ap-LAY la po-LEES'],["On m'a volé mon sac",'My bag has been stolen','ohn ma vo-LAY mohn SAK']]}],TIPS:[['Bonjour !','Always say bonjour when you walk into a shop. It really matters in France.'],['Allez, on y va !',"Come on, let's go! Tap the glowing circle to start."],
+['Trop bien !','Great job! Keep your streak going over the holidays.'],['Vin chaud ?','At many markets your mug carries a small deposit. Return it or keep it as a souvenir.'],
+['Bonsoir !','Switch from bonjour to bonsoir from late afternoon.'],["L'addition ?","Waiters won't bring the bill until you ask for it."]],PRAISE:['Très bien !','Parfait !','Bravo !','Super !','Génial !','Excellent !'],ic:{basics:'<path d="M4 5h16v10H9l-5 4z"/>',noel:'<path d="M12 2 5 12h4l-4 6h14l-4-6h4z"/><path d="M12 18v4"/>',market:'<path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+cafe:'<path d="M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/>',travel:'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l1.5-4M15 21l-1.5-4"/>',
+hotel:'<path d="M3 18V7M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10" r="1.5"/>',nums:'<path d="M3 8l2-2v12M9 9a2.5 2.5 0 0 1 5 0c0 3-5 5-5 9h5M17 6h4l-2 4a3 3 0 1 1-2 5"/>',
+help:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',
+check:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'},
+mascot:(cls='mascot')=>`<svg class="${cls}" viewBox="0 0 100 100" role="img" aria-label="Pip the robin">
+<path d="M42 89v7M58 89v7M38 96h8M54 96h8" stroke="#e8a317" stroke-width="3" stroke-linecap="round"/>
+<ellipse class="wing" cx="17" cy="62" rx="8" ry="15" fill="#5e3820"/>
+<ellipse cx="83" cy="62" rx="8" ry="15" fill="#5e3820"/>
+<ellipse cx="50" cy="58" rx="34" ry="32" fill="#7a4a2b"/><ellipse cx="50" cy="67" rx="23" ry="20" fill="#e2552c"/>
+<circle cx="39" cy="45" r="7" fill="#fff"/><circle cx="40.5" cy="46" r="4" fill="#1d1a1a"/><circle cx="42" cy="44.5" r="1.3" fill="#fff"/>
+<circle cx="61" cy="45" r="7" fill="#fff"/><circle cx="62.5" cy="46" r="4" fill="#1d1a1a"/><circle cx="64" cy="44.5" r="1.3" fill="#fff"/>
+<path d="M45 53h10l-5 7z" fill="#f6b81c"/>
+<path d="M24 76q26 12 52 0v6q-26 12-52 0z" fill="#1d7a4c"/><rect x="60" y="80" width="9" height="15" rx="3" fill="#1d7a4c"/>
+<path d="M27 33Q46 0 80 20l-8 13Q50 25 27 33z" fill="#c8162f"/><rect x="24" y="28" width="52" height="9" rx="4.5" fill="#fff"/><circle cx="81" cy="20" r="6.5" fill="#fff"/></svg>`,
+lights:()=>{const svg=$('#lights'),w=svg.clientWidth||600,n=Math.max(8,Math.round(w/44));let d='M0 4',b='';
+for(let i=0;i<n;i++){const x=(i+.5)*w/n,c=['#f6b81c','#fff','#7fe0a8','#8fd0ff'][i%4];d+=` Q${x} 22 ${(i+1)*w/n} 4`;b+=`<rect x="${x-2.5}" y="12" width="5" height="5" fill="#4a0712"/><ellipse cx="${x}" cy="23" rx="4.5" ry="7" fill="${c}" style="animation-delay:${(i%5)*.3}s"/>`}
+svg.innerHTML=`<path d="${d}" fill="none" stroke="#4a0712" stroke-width="2"/>${b}`},
+deco:()=>Array.from({length:28},()=>`<i style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*12}s;width:${3+Math.random()*5}px;height:${3+Math.random()*5}px"></i>`).join('')}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byHash={gujarati:'gu',french:'fr'};
+const h0=location.hash.slice(1);
+let code=byHash[h0]||null;
+if(!code&&h0!=='languages'){try{code=localStorage.getItem('lang')}catch(e){}}
+if(!LANGS[code])code=null;
+const choose=c=>{try{if(c)localStorage.setItem('lang',c);else localStorage.removeItem('lang')}catch(e){}location.hash=c?LANGS[c].hash:'languages';location.reload()};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((byHash[h]||null)!==code&&(h==='languages'||byHash[h]))location.reload()});
+main:{
+if(!code){
+document.body.classList.add('picking');
+const prog=c=>{try{const x=JSON.parse(localStorage.getItem('lg-'+c)||'{}');const n=Object.values(x.done||{}).reduce((a,b)=>a+b,0);return x.xp?`${x.xp} XP · ${n} lesson${n===1?'':'s'} done`:'Not started yet'}catch(e){return ''}};
+$('#cards').innerHTML=Object.values(LANGS).map(l=>`<button class="lcard" data-c="${l.code}" style="background:${l.color};--d:${l.dark}">${l.mascot('lm')}<span><strong>${esc(l.name)} <span class="nat">${esc(l.native)}</span></strong><span>${esc(l.pick)}</span><em>${esc(prog(l.code))}</em></span></button>`).join('');
+$('#cards').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)choose(b.dataset.c)});
+break main}
+const LG=LANGS[code];
+try{localStorage.setItem('lang',code)}catch(e){}
+document.title='Travel Lingo · '+LG.name;
+document.documentElement.style.setProperty('--red',LG.color);document.documentElement.style.setProperty('--redD',LG.dark);
+document.querySelector('meta[name=theme-color]')?.setAttribute('content',LG.color);
+$('#heroTitle').textContent=LG.title;$('#heroBlurb').textContent=LG.blurb;$('#search').placeholder=LG.search;
+$('#foot').innerHTML=LG.footer+`<small style="display:block;margin-top:8px;opacity:.8">${esc(LG.credit)}</small>`;
+$('#deco').className=LG.decoClass;
+$('#langBtn').addEventListener('click',()=>choose(null));
+const T=LG.T,TIPS=LG.TIPS,PRAISE=LG.PRAISE,mascot=LG.mascot;
+T.forEach(t=>t.p.forEach((p,i)=>p.k=t.id+':'+i));
+const ic={...LG.ic,gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',check:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'};
+const svgI=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb02e" d="M12 2c1 4 7 6 7 12a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 2-9z"/><path fill="#ffe08a" d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6b81c" stroke="#fff3c4" stroke-width="1" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
+const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-8.5-5.2-8.5-11.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.8C20.5 15.8 12 21 12 21z"/></svg>';
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8.5a5 5 0 0 1 0 7M17.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ds(new Date());
+const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* state */
+let S={done:{},gifts:{},xp:0,day:'',dayXp:0,streak:0,last:'',seen:{},sound:true,view:'learn'};
+try{Object.assign(S,JSON.parse(localStorage.getItem('lg-'+code)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('lg-'+code,JSON.stringify(S))}catch(e){}};
+if(S.day!==today()){S.day=today();S.dayXp=0}
+if(S.last&&S.last!==today()&&S.last!==yday())S.streak=0;
+
+/* sound */
+let ac=null;
+const tone=(f,t,dur=.12,type='sine',vol=.15)=>{if(!S.sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+dur);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+dur+.02)}catch(e){}};
+const sfx={ok:()=>{tone(660,0);tone(990,.09,.18)},no:()=>tone(200,0,.22,'square',.06),tap:()=>tone(520,0,.05,'triangle',.08),
+win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.25,'triangle',.12)),gift:()=>[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.2,'sine',.12))};
+const canSpeak=true;let frVoice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();frVoice=v.find(x=>LG.voice.test(x.lang))||null}catch(e){}};
+if('speechSynthesis' in window){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+let tts=null,ttsDrawn=false,ttsOn=true;
+(async()=>{try{if(!window.claude||!window.claude.use)return;const t=await window.claude.use('tts');if(!t)return;tts=t;
+try{t.onSound(({drawn,on})=>{ttsDrawn=drawn;ttsOn=on})}catch(e){}
+try{$('#ttsSlot').hidden=false;const own=await t.soundButton?.($('#ttsSlot'),{tone:'dark'});if(own)ttsDrawn=true;else $('#ttsSlot').hidden=true}catch(e){$('#ttsSlot').hidden=true}
+}catch(e){}})();
+const browserSpeak=(txt,slow,force)=>{if(!('speechSynthesis' in window)){if(force)toast("Sorry, this device can't play the audio here.");return}
+try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(txt);u.lang=LG.speech;u.rate=slow?.6:.9;if(frVoice)u.voice=frVoice;
+let started=false;u.onstart=()=>started=true;
+if(force)setTimeout(()=>{if(!started&&!ss.speaking)toast('No sound? Turn your volume up and, on iPhone, switch off silent mode.')},2500);
+try{ss.resume()}catch(e){}
+if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),80)}else ss.speak(u)}catch(e){}};
+let clips=null,clipsFailed=false,curClip=null;
+fetch(LG.audio).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{clips=j}).catch(()=>{clipsFailed=true});
+const playClip=(txt,slow)=>{const b=clips&&clips[txt];if(!b)return false;
+try{if(curClip)curClip.pause();const a=new Audio('data:audio/mpeg;base64,'+b);a.preservesPitch=true;a.playbackRate=slow?.7:1;curClip=a;const p=a.play();if(p&&p.catch)p.catch(()=>{});return true}catch(e){return false}};
+const speak=(t,slow,force)=>{if(!S.sound&&!force)return;const txt=t.replace(/…/g,'').replace(' / ',', ');
+if(playClip(txt,slow))return;
+if(!clips&&!clipsFailed){if(force)toast('The audio is still loading. Try again in a second.');return}
+if(tts){tts.speak(txt,{language:LG.tts,rate:slow?.7:.95}).catch(err=>{const c=err&&err.code;if(!force)return;
+if(c==='stopped'&&ttsDrawn&&!ttsOn)toast('Tap the sound button at the top right to turn the voice on.');
+else if(c==='not_granted')toast("Reading aloud is switched off for this page. Turn it back on in the page's Permissions menu.");
+else if(c==='rate_limited')toast('Too many taps at once. Try again in a moment.');
+else if(c==='unavailable'||c==='upstream_error')browserSpeak(txt,slow,force)});return}
+browserSpeak(txt,slow,force)};
+
+const talk=el=>{speak(el.dataset.fr,false,true);el.classList.remove('talk');void el.offsetWidth;el.classList.add('talk')};
+/* header */
+const drawStats=bump=>{$('#sStreak').innerHTML=FLAME+S.streak;$('#sXp').innerHTML=STAR+S.xp;
+$('#sound').innerHTML=S.sound?'<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8.5a5 5 0 0 1 0 7" fill="none" stroke="#fff" stroke-width="2"/></svg>':'<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9l5 6M21 9l-5 6" stroke="#fff" stroke-width="2"/></svg>';
+$('#sound').setAttribute('aria-label',S.sound?'Sound on':'Sound off');
+$('#gBar').style.width=(Math.min(30,S.dayXp)/30*100)+'%';$('#gTxt').textContent=`${S.dayXp}/30 XP`;
+if(bump)['#sStreak','#sXp'].forEach(s=>{const e=$(s);e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')})};
+$('#sound').addEventListener('click',()=>{S.sound=!S.sound;save();drawStats();sfx.tap()});
+
+/* hero decoration */
+$('#heroMascot').innerHTML=mascot();
+const lights=LG.lights;
+const lro=new ResizeObserver(lights);lro.observe($('#lights'));
+$('#deco').innerHTML=LG.deco();
+
+/* path */
+const NODES=[];T.forEach(t=>{for(let n=1;n<=3;n++)NODES.push({t,n,kind:'lesson'});NODES.push({t,kind:'gift'})});
+const status=nd=>{const d=S.done[nd.t.id]||0;if(nd.kind==='gift')return S.gifts[nd.t.id]?'open':d>=3?'ready':'lock';return d>=nd.n?'done':'avail'};
+const currentIdx=()=>{const i=NODES.findIndex(nd=>nd.kind==='lesson'?status(nd)!=='done':status(nd)==='ready');return i<0?NODES.length:i};
+const OFF=[0,-1,-1.3,-.6,.4,1.1,1.3,.6];
+const drawPath=()=>{const cur=currentIdx();let html='',i=0;
+T.forEach(t=>{const d=Math.min(3,S.done[t.id]||0);
+html+=`<div class="unit" style="background:${t.c}"><div><h2>${esc(t.name)}</h2><p>${esc(t.sub)}</p></div><span class="cnt">${d}/3</span></div><div class="path">`;
+for(let k=0;k<4;k++,i++){const nd=NODES[i],st=status(nd),locked=i>cur&&st!=='done'&&st!=='open',isCur=i===cur;
+let cls='node',icon;
+if(nd.kind==='gift'){cls+=' gift '+st;icon=svgI('gift')}
+else if(st==='done'){cls+=' done';icon=svgI('check')}else if(locked){cls+=' lock';icon=svgI('lock')}else icon=svgI(t.id);
+if(isCur)cls+=' cur';
+const label=nd.kind==='gift'?`${t.name} gift box`:`${t.name} lesson ${nd.n}`;
+html+=`<div class="${cls}" style="--o:${OFF[i%8]};--c:${t.c};--d:${t.d}" data-i="${i}">${isCur?`<span class="start">${nd.kind==='gift'?'Open me!':(d?'Continue':'Start')}</span>`:''}<button aria-label="${esc(label)}${locked?' (locked)':''}">${icon}</button></div>`}
+html+='</div>'});
+$('#path').innerHTML=html;
+const [a,b]=rnd(TIPS);$('#tip').innerHTML=`${esc(a)}<small>${esc(b)}</small>`};
+$('#path').addEventListener('click',e=>{const el=e.target.closest('.node');if(!el)return;const i=+el.dataset.i,nd=NODES[i],st=status(nd),cur=currentIdx();
+if(nd.kind==='gift'){if(st==='ready')openGift(nd.t,el);else if(st==='open')toast(LG.opened);else{shakeEl(el);sfx.no();toast(`Finish all 3 ${nd.t.name} lessons to open this`)}return}
+if(i>cur&&st!=='done'){shakeEl(el);sfx.no();toast('Finish the lessons above first');return}
+sfx.tap();startLesson(nd.t,nd.n)});
+const shakeEl=el=>{el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')};
+let tt;const toast=m=>{document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.append(d);clearTimeout(tt);tt=setTimeout(()=>d.remove(),2400)};
+
+const addXp=n=>{S.xp+=n;S.dayXp+=n;if(S.last!==today()){S.streak=S.last===yday()?S.streak+1:1;S.last=today()}save()};
+const openGift=(t,el)=>{S.gifts[t.id]=1;addXp(20);sfx.gift();el.querySelector('button').animate([{transform:'scale(1)'},{transform:'scale(1.4) rotate(15deg)'},{transform:'scale(0)'}],{duration:reduced?1:500,fill:'forwards'});
+confetti(80,el.getBoundingClientRect());toast(LG.gift);setTimeout(()=>{drawPath();drawStats(true)},550)};
+
+/* confetti */
+const confetti=(n=150,rect)=>{if(reduced)return;const cv=$('#fx'),cx=cv.getContext('2d');cv.hidden=false;const W=cv.width=innerWidth,H=cv.height=innerHeight;
+const ox=rect?rect.left+rect.width/2:W/2,oy=rect?rect.top+rect.height/2:H*.3;const cols=['#c8162f','#1d7a4c','#f6b81c','#2a7fc0','#ffffff','#e2552c'];
+const ps=Array.from({length:n},()=>({x:ox,y:oy,vx:(Math.random()-.5)*16,vy:-Math.random()*15-4,r:Math.random()*6+4,c:rnd(cols),a:Math.random()*6,va:(Math.random()-.5)*.4,s:Math.random()<.3}));
+let f=0;const tick=()=>{cx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
+if(p.s){cx.beginPath();for(let k=0;k<10;k++){const r=k%2?p.r*.45:p.r,an=k*Math.PI/5;cx.lineTo(Math.cos(an)*r,Math.sin(an)*r)}cx.fill()}else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
+if(++f<170)requestAnimationFrame(tick);else{cx.clearRect(0,0,W,H);cv.hidden=true}};tick()};
+
+/* lesson builder */
+const words=s=>s.replace(/[!?…,]/g,'').trim().split(/\s+/);
+const buildable=p=>!p[0].includes('/')&&words(p[0]).length>=2&&words(p[0]).length<=7&&(LG.code!=='gu'||words(p[0]).length===words(p[2]).length);
+const pairsOf=p=>{const g=words(p[0]),r=words(p[2]);return g.map((x,i)=>({g:x,r:g.length===r.length?r[i]:''}))};
+const topicOf=p=>T.find(t=>t.p.includes(p));
+const mkEx=(type,p)=>{const t=topicOf(p),others=shuf(t.p.filter(x=>x!==p));
+if(type==='build'){const w=pairsOf(p),seen=new Set(w.map(x=>x.g)),extra=[];for(const o of shuf(others.flatMap(pairsOf))){if(!seen.has(o.g)&&/\p{L}/u.test(o.g)){seen.add(o.g);extra.push(o)}}
+return{t:'build',p,tiles:shuf([...w,...extra.slice(0,Math.max(2,Math.min(4,7-w.length)))])}}
+return{t:type,p,opts:shuf([p,...others.slice(0,3)])}};
+const makeLesson=(t,n)=>{
+const seen=p=>S.seen[p.k]||0;
+const pool=[...t.p].sort((a,b)=>seen(a)-seen(b)+(Math.random()-.5)*1.5).slice(0,6);
+const plan=n===1?['choose','meaning','listen','choose','build','meaning']:n===2?['meaning','build','listen','choose','build','listen']:['build','listen','build','meaning','build','choose'];
+const ex=pool.map((p,i)=>{let ty=plan[i];if(ty==='build'&&!buildable(p))ty='choose';if(ty==='listen'&&!canSpeak)ty='meaning';return mkEx(ty,p)});
+ex.splice(3,0,{t:'match',ps:shuf(t.p).slice(0,4)});
+const prevT=T[T.indexOf(t)-1];if(prevT&&S.done[prevT.id])ex.push(mkEx('meaning',rnd(prevT.p)));
+return ex};
+
+/* lesson runtime */
+let L=null,quitArmed=0;
+const startLesson=(t,n)=>{const q=makeLesson(t,n);L={t,n,q,i:0,total:q.length,good:0,hearts:5,miss:0,combo:0,t0:Date.now(),sel:null,ans:[],state:'answer'};
+$('#layer').innerHTML=`<div class="lesson" role="dialog" aria-label="${esc(t.name)} lesson ${n}">
+<div class="lhead"><button class="x" id="quit" aria-label="Quit lesson">×</button><div class="lbar" role="progressbar" aria-label="Lesson progress"><i id="lbar"></i></div><div class="hearts" id="hearts"></div></div>
+<div class="lbody" id="lbody"></div>
+<div class="lfoot"><div class="in"><button class="b wide" id="check" disabled>Check</button></div><div id="sheet"></div></div></div>`;
+document.body.style.overflow='hidden';
+$('#quit').addEventListener('click',()=>{if(L.i>0&&Date.now()-quitArmed>2500){quitArmed=Date.now();toast("Tap × again to quit. You'll lose this lesson's progress.");return}closeLesson()});
+$('#check').addEventListener('click',onCheck);
+drawHearts();showEx()};
+const closeLesson=()=>{L=null;$('#layer').innerHTML='';document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}drawPath();drawStats()};
+const drawHearts=lost=>{const h=$('#hearts');h.innerHTML=HEART+L.hearts;h.setAttribute('aria-label',L.hearts+' hearts left');if(lost&&!reduced)h.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-12deg)'},{transform:'scale(1)'}],{duration:450})};
+const setBar=()=>{$('#lbar').style.width=(L.good/L.total*100)+'%'};
+
+const showEx=()=>{const e=L.q[L.i];L.sel=null;L.ans=[];L.state='answer';$('#sheet').innerHTML='';const chk=$('#check');chk.hidden=false;chk.disabled=true;setBar();
+const opt=(txt,i,fr,rom)=>{const b=`<button class="opt" data-i="${i}" style="animation-delay:${i*.06}s" aria-pressed="false"><kbd>${i+1}</kbd><span>${rom?`<span class="gu">${esc(txt)}</span><span class="rom">${esc(rom)}</span>`:esc(txt)}</span></button>`;return fr&&canSpeak?`<div class="orow">${b}<button class="spk" data-fr="${esc(txt)}" aria-label="Hear ${esc(txt)}">${SPK}</button></div>`:b};
+let h='';
+if(e.t==='choose')h=`<h2>${esc(LG.howSay)}</h2><div class="prompt">${mascot('m')}<div class="say">${esc(e.p[1])}</div></div><div class="opts">${e.opts.map((o,i)=>opt(o[0],i,true,o[2])).join('')}</div>`;
+else if(e.t==='meaning')h=`<h2>What does this mean?</h2><div class="prompt">${mascot('m')}<div class="say">${canSpeak?`<button class="spk" data-say aria-label="Listen">${SPK}</button>`:''}<button class="fr" data-fr="${esc(e.p[0])}" aria-label="Hear ${esc(e.p[0])}"><span class="gu">${esc(e.p[0])}</span><span class="rom">${esc(e.p[2])}</span></button></div></div><div class="opts">${e.opts.map((o,i)=>opt(o[1],i)).join('')}</div>`;
+else if(e.t==='listen')h=`<h2>Tap what you hear</h2><button class="spk big" data-say aria-label="Play audio">${SPK}</button><div style="text-align:center;margin:-10px 0 18px"><button class="b ghost" data-slow style="min-height:44px;padding:8px 14px;font-size:15px">Play slower</button></div><div class="opts">${e.opts.map((o,i)=>opt(o[0],i,false,o[2])).join('')}</div>`;
+else if(e.t==='build')h=`<h2>${esc(LG.write)}</h2><div class="prompt">${mascot('m')}<div class="say">${esc(e.p[1])}</div></div><div class="ans" id="ans"></div><div class="bank" id="bank">${e.tiles.map((w,i)=>`<button class="tile" data-i="${i}"><span>${esc(w.g)}</span><span class="rom">${esc(w.r)}</span></button>`).join('')}</div>`;
+else{e.got=0;e.pick=null;const Lc=shuf(e.ps.map((p,i)=>({i,x:p[0],r:p[2]}))),Rc=shuf(e.ps.map((p,i)=>({i,x:p[1]})));
+h=`<h2>Match the pairs</h2><div class="match">${Lc.map((o,k)=>`<button class="opt" data-s="L" data-i="${o.i}" style="grid-column:1;grid-row:${k+1};animation-delay:${k*.06}s"><span><span class="gu">${esc(o.x)}</span><span class="rom">${esc(o.r)}</span></span></button>`).join('')}${Rc.map((o,k)=>`<button class="opt" data-s="R" data-i="${o.i}" style="grid-column:2;grid-row:${k+1};animation-delay:${k*.06+.03}s">${esc(o.x)}</button>`).join('')}</div>`;chk.hidden=true}
+const body=$('#lbody');body.innerHTML=`<div class="ex">${h}</div>`;body.scrollTop=0;
+if(e.t==='meaning'||e.t==='listen')setTimeout(()=>L&&L.q[L.i]===e&&speak(e.p[0]),300)};
+
+$('#layer').addEventListener('click',ev=>{if(!L||$('#end'))return;const e=L.q[L.i];
+const fr=ev.target.closest('[data-fr]');if(fr){talk(fr);return}
+if(ev.target.closest('[data-say]')){speak(e.p[0],false,true);return}
+if(ev.target.closest('[data-slow]')){speak(e.p[0],true,true);return}
+if(L.state!=='answer')return;
+const o=ev.target.closest('.opts .opt');if(o){document.querySelectorAll('.opts .opt').forEach(b=>b.setAttribute('aria-pressed',b===o));L.sel=+o.dataset.i;$('#check').disabled=false;sfx.tap();
+if(e.t==='choose'||e.t==='listen')speak(e.opts[L.sel][0],false,true);return}
+const tile=ev.target.closest('.tile');if(tile&&e.t==='build'){sfx.tap();const i=+tile.dataset.i;
+if(tile.closest('#bank')){L.ans.push(i);tile.classList.add('used');speak(e.tiles[i].g,false,true);const b=document.createElement('button');b.className='tile';b.dataset.i=i;b.innerHTML=`<span>${esc(e.tiles[i].g)}</span><span class="rom">${esc(e.tiles[i].r)}</span>`;$('#ans').append(b)}
+else{L.ans=L.ans.filter(x=>x!==i);tile.remove();$(`#bank .tile[data-i="${i}"]`).classList.remove('used')}
+$('#check').disabled=!L.ans.length;return}
+const m=ev.target.closest('.match .opt');if(m&&e.t==='match'){const side=m.dataset.s,i=+m.dataset.i;
+if(!e.pick||e.pick.side===side){document.querySelectorAll(`.match .opt[data-s="${side}"]`).forEach(b=>b.setAttribute('aria-pressed',b===m));e.pick={side,i,el:m};sfx.tap();if(side==='L')speak(e.ps[i][0],false,true);return}
+if(e.pick.i===i){[m,e.pick.el].forEach(b=>{b.setAttribute('aria-pressed','false');b.classList.add('good');setTimeout(()=>b.classList.add('gone'),300)});sfx.ok();e.got++;e.pick=null;
+if(e.got===e.ps.length){L.good++;L.combo++;e.ps.forEach(p=>S.seen[p.k]=(S.seen[p.k]||0)+1);setTimeout(()=>feedback(true),450)}}
+else{const a=e.pick.el;[m,a].forEach(b=>{b.classList.add('bad');shakeEl(b);setTimeout(()=>{b.classList.remove('bad','shake');b.setAttribute('aria-pressed','false')},500)});sfx.no();e.pick=null}}});
+
+const onCheck=()=>{if(!L||L.state!=='answer')return;const e=L.q[L.i];let ok;
+if(e.t==='build')ok=L.ans.map(i=>e.tiles[i].g).join(' ').toLowerCase()===words(e.p[0]).join(' ').toLowerCase();
+else{ok=e.opts[L.sel]===e.p;const btn=document.querySelector(`.opts .opt[data-i="${L.sel}"]`);btn.classList.add(ok?'good':'bad');
+if(!ok){shakeEl(btn);document.querySelector(`.opts .opt[data-i="${e.opts.indexOf(e.p)}"]`).classList.add('good')}}
+if(e.t==='build'&&!ok)shakeEl($('#ans'));
+if(ok){L.good++;L.combo++;S.seen[e.p.k]=(S.seen[e.p.k]||0)+1}
+else{L.combo=0;L.miss++;L.hearts--;drawHearts(true);L.q.push(mkEx(e.t,e.p))}
+feedback(ok)};
+
+const feedback=ok=>{const e=L.q[L.i];L.state='feedback';setBar();
+ok?sfx.ok():sfx.no();if(e.p)setTimeout(()=>speak(e.p[0]),ok?250:0);
+if(ok&&L.combo>=3){const c=document.createElement('div');c.className='combo';c.textContent=`${L.combo} in a row!`;$('.lesson').append(c);setTimeout(()=>c.remove(),1500)}
+const right=e.p?`<p>${ok?'':'Correct answer: '}<button class="fr" data-fr="${esc(e.p[0])}" aria-label="Hear ${esc(e.p[0])}">${esc(e.p[0])}</button>${canSpeak?`<button class="spk" data-fr="${esc(e.p[0])}" aria-label="Hear it again">${SPK}</button>`:''} <span style="opacity:.8">(${esc(e.p[1])})</span><br>Say it: ${esc(e.p[2])}</p>`:'<p>All pairs matched.</p>';
+$('#sheet').innerHTML=`<div class="sheet ${ok?'ok':'no'}"><div class="in"><h3>${ok?rnd(PRAISE):esc(LG.wrong)}</h3>${right}<button class="b" id="cont">${ok?'Continue':'Got it'}</button></div></div>`;
+$('#check').hidden=true;$('#cont').addEventListener('click',next);$('#cont').focus()};
+
+const next=()=>{if(!L)return;if(L.hearts<=0){outOfHearts();return}L.i++;if(L.i>=L.q.length){finish();return}showEx()};
+
+const outOfHearts=()=>{$('#layer').insertAdjacentHTML('beforeend',`<div class="end" id="end">${mascot()}<h1 style="color:var(--red)">Out of hearts</h1><p>No stress, ${esc(LG.mascotName)} still believes in you. Try again and the tricky ones will stick.</p><div style="display:grid;gap:14px;width:min(100%,360px);margin-top:10px"><button class="b" id="retry">Try again</button><button class="b ghost" id="leave">Back to the path</button></div></div>`);
+const {t,n}=L;$('#retry').addEventListener('click',()=>startLesson(t,n));$('#leave').addEventListener('click',closeLesson);$('#retry').focus()};
+
+const finish=()=>{const perfect=L.miss===0,xp=L.good*2+5+(perfect?5:0),secs=Math.round((Date.now()-L.t0)/1000),acc=Math.round(L.total/(L.total+L.miss)*100);
+if(L.n>(S.done[L.t.id]||0))S.done[L.t.id]=L.n;const before=S.streak,wasLast=S.last;addXp(xp);
+sfx.win();
+const msg=S.last!==wasLast?`${S.streak} day streak! Come back tomorrow to keep it alive.`:rnd(LG.wins);
+$('#layer').insertAdjacentHTML('beforeend',`<div class="end" id="end">${mascot()}<h1>${perfect?'Perfect lesson!':'Lesson complete!'}</h1><p>${esc(msg)}</p>
+<div class="boxes"><div class="box" style="--c:var(--goldD);animation-delay:.2s"><b>XP earned</b><span id="xpn">0</span></div><div class="box" style="--c:var(--fir);animation-delay:.35s"><b>${perfect?'Perfect':'Accuracy'}</b><span>${acc}%</span></div><div class="box" style="--c:#2a7fc0;animation-delay:.5s"><b>Time</b><span>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</span></div></div>
+<button class="b wide" id="done" style="max-width:360px">Continue</button></div>`);
+let v=0;const cnt=()=>{const el=$('#xpn');if(!el)return;v=Math.min(xp,v+1);el.textContent='+'+v;if(v<xp)setTimeout(cnt,reduced?0:45)};setTimeout(cnt,400);
+confetti();$('#done').addEventListener('click',()=>{closeLesson();drawStats(true);const c=$('.node.cur');if(c)c.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'})});$('#done').focus()};
+
+/* keyboard */
+document.addEventListener('keydown',ev=>{if(!L||$('#end'))return;const e=L.q[L.i];
+if(ev.key==='Enter'&&ev.target.tagName!=='BUTTON'){ev.preventDefault();if(L.state==='feedback')next();else if(!$('#check').disabled&&!$('#check').hidden)onCheck();return}
+if(L.state==='answer'&&/^[1-4]$/.test(ev.key)&&e.opts)document.querySelector(`.opts .opt[data-i="${+ev.key-1}"]`)?.click()});
+
+/* phrasebook */
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const drawBook=()=>{const ns=norm($('#search').value.trim());
+$('#list').innerHTML=T.map(t=>{const rows=t.p.filter(p=>!ns||norm(p[0]+' '+p[1]).includes(ns));if(!rows.length)return'';
+return `<h2>${esc(t.name)}</h2>`+rows.map(p=>`<div class="item"><b><button class="fr" data-fr="${esc(p[0])}" aria-label="Hear ${esc(p[0])}">${esc(p[0])}</button></b>${canSpeak?`<button class="spk" data-k="${p.k}" aria-label="Listen to ${esc(p[0])}">${SPK}</button>`:''}<span>${esc(p[1])}</span><em>${esc(p[2])}</em></div>`).join('')}).join('')||'<p>No phrases match that. Try a simpler word.</p>'};
+$('#search').addEventListener('input',drawBook);
+$('#list').addEventListener('click',e=>{const f=e.target.closest('[data-fr]');if(f){talk(f);return}const b=e.target.closest('[data-k]');if(!b)return;const [t,i]=b.dataset.k.split(':');speak(T.find(x=>x.id===t).p[+i][0],false,true)});
+
+/* views */
+const view=v=>{S.view=v;save();document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#learn').hidden=v!=='learn';$('#book').hidden=v!=='book';if(v==='book')drawBook()};
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sfx.tap();view(b.dataset.v)}});
+
+drawStats();drawPath();view(S.view==='book'?'book':'learn');
+}
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
+</body>
+</html>
