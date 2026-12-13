@@ -302,8 +302,9 @@ mark{background:light-dark(#ffe58a,#5a4400);color:inherit;border-radius:4px;padd
 
 <script>
 {
+const PACKS=/*PACKS*/{"gu":{"greet":"gu/a/greet.22064a75.json","meet":"gu/a/meet.47fdad3a.json","me":"gu/a/me.94f30dda.json","family":"gu/a/family.b552b721.json","feel":"gu/a/feel.99cffde4.json","food":"gu/a/food.2def9785.json","meal":"gu/a/meal.aedf0aaf.json","home":"gu/a/home.a299ee1b.json","out":"gu/a/out.0ee1aecb.json","games":"gu/a/games.35948420.json","fun":"gu/a/fun.c7e967c0.json","describe":"gu/a/describe.b70333ba.json","weather":"gu/a/weather.30c8ba46.json","phone":"gu/a/phone.7fe3e7fc.json","nums":"gu/a/nums.8e38d9b3.json","days":"gu/a/days.5e5805b8.json","health":"gu/a/health.cf62d8da.json","fest":"gu/a/fest.45470ea6.json","common":"gu/a/common.c8292057.json"},"fr":{"basics":"fr/a/basics.ddf884e4.json","meet":"fr/a/meet.4f5eff45.json","me":"fr/a/me.e61157d5.json","family":"fr/a/family.4f0125cd.json","feel":"fr/a/feel.44e77e65.json","noel":"fr/a/noel.d8b11d65.json","market":"fr/a/market.39a4a7c7.json","shop":"fr/a/shop.55586842.json","cafe":"fr/a/cafe.48a8f862.json","meal":"fr/a/meal.fa0d7390.json","travel":"fr/a/travel.42757c2e.json","hotel":"fr/a/hotel.12360e9b.json","home":"fr/a/home.dceea761.json","games":"fr/a/games.43a41ba9.json","fun":"fr/a/fun.30798325.json","describe":"fr/a/describe.a76e6677.json","weather":"fr/a/weather.cad9662e.json","phone":"fr/a/phone.4ece21a6.json","nums":"fr/a/nums.3e7ea824.json","days":"fr/a/days.efb958d0.json","help":"fr/a/help.f501ba1e.json","common":"fr/a/common.bb633a84.json"}}/*END*/;
 const LANGS={
-gu:{code:'gu',hash:'gujarati',name:'Gujarati',native:'ગુજરાતી',color:'#b0186a',dark:'#7a0f49',speech:'gu-IN',tts:'gu',voice:/^gu/i,audio:'gu/audio.json',light:'#ff8cc6',chip:'ગુ',
+gu:{code:'gu',hash:'gujarati',name:'Gujarati',native:'ગુજરાતી',color:'#b0186a',dark:'#7a0f49',speech:'gu-IN',tts:'gu',voice:/^gu/i,light:'#ff8cc6',chip:'ગુ',
 title:'Learn Gujarati',blurb:'Five-minute lessons to greet the family, talk at the dinner table, find your way and wish everyone well. Tap any Gujarati word to hear it.',
 pick:'Greetings, family, food, getting around and festival wishes',search:'Search English, Gujarati or how it sounds, e.g. water, kem, aavjo',
 footer:'Emergency anywhere in India: <b>112</b> (also 108 for an ambulance).',credit:"Gujarati voice generated with Meta's MMS text-to-speech model (CC BY-NC 4.0).",
@@ -385,7 +386,7 @@ lights:()=>{const svg=$('#lights'),w=svg.clientWidth||600,n=Math.max(8,Math.roun
 for(let i=0;i<n;i++){const x0=i*w/n,x1=(i+1)*w/n,m=(x0+x1)/2;d+=` Q${m} 10 ${x1} 3`;b+=`<path d="M${x0+3} ${4+Math.sin(i)}L${x1-3} ${4+Math.sin(i)}L${m} 30z" fill="${cs[i%5]}"/>`}
 svg.innerHTML=`<path d="${d}" fill="none" stroke="#5a0a35" stroke-width="2"/>${b}`},
 deco:()=>[[66,58,'#f6b81c'],[93,30,'#2a7fc0'],[88,70,'#0e8a6e'],[60,14,'#ff7a1a']].map(([x,y,c],i)=>`<svg viewBox="0 0 30 50" style="left:${x}%;top:${y}%;animation-duration:${3+i*.7}s;animation-delay:${-i}s"><path d="M15 1 28 15 15 30 2 15z" fill="${c}"/><path d="M15 1v29M2 15h26" stroke="rgba(0,0,0,.25)"/><path d="M15 30c-4 4 4 6 0 10s3 6 0 9" fill="none" stroke="${c}" stroke-width="1.5"/></svg>`).join('')},
-fr:{code:'fr',hash:'french',name:'French',native:'Français',color:'#c8162f',dark:'#8f0c1f',speech:'fr-FR',tts:'fr-FR',voice:/^fr/i,audio:'fr/audio.json',light:'#ff8a96',chip:'FR',
+fr:{code:'fr',hash:'french',name:'French',native:'Français',color:'#c8162f',dark:'#8f0c1f',speech:'fr-FR',tts:'fr-FR',voice:/^fr/i,light:'#ff8a96',chip:'FR',
 title:'French for a Christmas trip',blurb:'Five-minute lessons that get you ordering vin chaud, finding the station and wishing everyone Joyeux Noël.',
 pick:'Christmas markets, cafés, travel, hotels and greetings',search:'Search English or French, e.g. bill, toilets, merci',
 footer:'Emergency anywhere in France: <b>112</b> (also 15 ambulance, 17 police, 18 fire). Pharmacies show a green cross, and one nearby is always open late as the <i>pharmacie de garde</i>.',
@@ -564,9 +565,26 @@ let started=false;u.onstart=()=>started=true;
 if(force)setTimeout(()=>{if(!started&&!ss.speaking)toast('No sound? Turn your volume up and, on iPhone, switch off silent mode.')},2500);
 try{ss.resume()}catch(e){}
 if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),80)}else ss.speak(u)}catch(e){}};
-let clips=null,clipsFailed=false,curClip=null;
-fetch(LG.audio).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{clips=j}).catch(()=>{clipsFailed=true});
-const playClip=(txt,slow)=>{const b=clips&&clips[txt];if(!b)return false;
+/* audio comes in small packs (one per topic) so the app opens fast and only this language is ever downloaded */
+const clips={},PK=PACKS[code]||{},packP={},packOK={},TXT2PACK={};let curClip=null;
+const nrm=t=>t.replace(/…/g,'').replace(' / ',', ');
+const wsplit=s=>s.replace(/[!?…,]/g,'').trim().split(/\s+/);
+T.forEach(t=>t.p.forEach(p=>{[p[0],...(p.v?[p.v.m[0],p.v.f[0]]:[])].forEach(x=>[nrm(x),...wsplit(x)].forEach(w=>{if(!(w in TXT2PACK))TXT2PACK[w]=t.id}))}));
+(LG.CHEER?[...LG.CHEER.win,...LG.CHEER.keep]:[]).forEach(c=>{const w=nrm(c[0]);if(!(w in TXT2PACK))TXT2PACK[w]='common'});
+const loadPack=id=>{if(!PK[id])return Promise.resolve();if(packP[id])return packP[id];
+return packP[id]=fetch(PK[id]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Object.assign(clips,j);packOK[id]=1}).catch(()=>{delete packP[id]})};
+/* first visit: packs fetched before the offline helper started are fetched again so it can keep them */
+if('serviceWorker' in navigator&&!navigator.serviceWorker.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>Object.keys(packP).forEach(k=>packP[k].then(()=>fetch(PK[k])).catch(()=>{})),{once:true});
+const packsOf=p=>{const s=new Set();[p[0],...(p.v?[p.v.m[0],p.v.f[0]]:[])].forEach(x=>[nrm(x),...wsplit(x)].forEach(w=>{const k=TXT2PACK[w];if(k)s.add(k)}));return s};
+const needPacks=ps=>{const s=new Set();ps.forEach(p=>p&&packsOf(p).forEach(k=>s.add(k)));return Promise.all([...s].map(loadPack))};
+const slowNet=()=>{const c=navigator.connection;return !!(c&&(c.saveData||c.type==='cellular'||/2g/.test(c.effectiveType||'')))};
+let prefetching=false;
+const prefetchAll=force=>{if(prefetching||(!force&&slowNet()))return;prefetching=true;const ids=Object.keys(PK).filter(k=>!packOK[k]);
+(async()=>{for(const k of ids){await loadPack(k);await new Promise(r=>setTimeout(r,300))}prefetching=false})()};
+/* waits briefly for a pack that is on its way, then plays; otherwise the caller falls back to the device voice */
+const withPack=(txt,fn)=>{const k=TXT2PACK[txt];if(!k||packOK[k]||!PK[k])return false;let done=false;
+const tm=setTimeout(()=>{done=true;fn(false)},2500);loadPack(k).then(()=>{if(done)return;clearTimeout(tm);fn(!!clips[txt])});return true};
+const playClip=(txt,slow)=>{const b=clips[txt];if(!b)return false;
 try{if(curClip)curClip.pause();const a=new Audio('data:audio/mpeg;base64,'+b);a.preservesPitch=true;a.playbackRate=slow?.7:1;curClip=a;const p=a.play();if(p&&p.catch)p.catch(()=>{});return true}catch(e){return false}};
 /* word tiles: played on the same Web Audio timeline as the click sounds, one after another, so nothing cuts a word off */
 const AC=window.AudioContext||window.webkitAudioContext;
@@ -574,7 +592,7 @@ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
 const getAC=()=>{ac=ac||new AC();if(ac.state==='suspended')ac.resume().catch(()=>{});return ac};
 const bufs={};let tileChain=Promise.resolve(),tileEnd=0,tileSrcs=[],tileGen=0;
 const b64=b=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer};
-const speakWord=t=>{const txt=t.replace(/…/g,'').replace(' / ',', '),b=clips&&clips[txt];if(!b||!AC){speak(t,false,true);return}
+const speakWord=t=>{const txt=t.replace(/…/g,'').replace(' / ',', '),b=clips[txt];if(!b&&AC&&withPack(txt,ok=>ok?speakWord(t):speak(t,false,true)))return;if(!b||!AC){speak(t,false,true);return}
 const gen=tileGen;let c;try{c=getAC()}catch(e){speak(t,false,true);return}
 if(!tileSrcs.length&&curClip)try{curClip.pause()}catch(e){}
 tileChain=tileChain.then(async()=>{const buf=bufs[txt]||(bufs[txt]=await c.decodeAudioData(b64(b)));if(gen!==tileGen)return;
@@ -582,7 +600,9 @@ const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);const
 const stopTiles=()=>{tileGen++;tileSrcs.forEach(x=>{try{x.stop()}catch(e){}});tileSrcs=[];tileEnd=0};
 const speak=(t,slow,force)=>{stopTiles();if(!S.sound&&!force)return;const txt=t.replace(/…/g,'').replace(' / ',', ');
 if(playClip(txt,slow))return;
-if(!clips&&!clipsFailed){if(force)toast('The audio is still loading. Try again in a second.');return}
+const myGen=tileGen;if(withPack(txt,ok=>{if(myGen!==tileGen)return;if(ok)playClip(txt,slow);else fallback(txt,slow,force)}))return;
+fallback(txt,slow,force)};
+const fallback=(txt,slow,force)=>{
 if(tts){tts.speak(txt,{language:LG.tts,rate:slow?.7:.95}).catch(err=>{const c=err&&err.code;if(!force)return;
 if(c==='stopped'&&ttsDrawn&&!ttsOn)toast('Tap the sound button at the top right to turn the voice on.');
 else if(c==='not_granted')toast("Reading aloud is switched off for this page. Turn it back on in the page's Permissions menu.");
@@ -722,7 +742,7 @@ let L=null,lastFocus=null,pushed=false;
 const BG=['.top','#learn','#book','footer'];
 const setBg=on=>BG.forEach(s=>{const el=$(s);if(el)el.inert=on});
 const ansBox=p=>`<div class="reveal"><button class="fr" data-fr="${esc(p[0])}" aria-label="Hear ${esc(p[0])}"><span class="gu">${esc(p[0])}</span></button><button class="spk" data-fr="${esc(p[0])}" aria-label="Hear it again">${SPK}</button><span class="rom">${esc(p[2])}</span><span class="en">${esc(p[1])}</span>${gnote(p)}</div>`;
-const startLesson=(t,n,q)=>{q=q||makeLesson(t,n);
+const startLesson=(t,n,q)=>{q=q||makeLesson(t,n);needPacks(q.flatMap(e=>[e.p,...(e.ps||[]),...(Array.isArray(e.opts)?e.opts.filter(o=>Array.isArray(o)):[])]));
 if(!L)lastFocus=document.activeElement;
 L={t,n,q,i:0,total:q.length,good:0,right:0,hearts:5,miss:0,combo:0,t0:Date.now(),sel:null,ans:[],state:'answer',missed:new Set(),bonus:0,replay:t.id!=='review'&&(S.done[t.id]||0)>=n};
 const title=t.id==='review'?'Review':`${t.name} lesson ${n}`;
@@ -861,10 +881,12 @@ $('#search').addEventListener('input',drawBook);
 $('#list').addEventListener('click',e=>{const f=e.target.closest('[data-fr]');if(f){talk(f);return}const b=e.target.closest('[data-k]');if(!b)return;const [t,i]=b.dataset.k.split(':');speak(T.find(x=>x.id===t).p[+i][0],false,true)});
 
 /* views */
-const view=v=>{S.view=v;save();document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#learn').hidden=v!=='learn';$('#book').hidden=v!=='book';if(v==='book')drawBook()};
+const view=v=>{S.view=v;save();document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('#learn').hidden=v!=='learn';$('#book').hidden=v!=='book';if(v==='book'){drawBook();prefetchAll(true)}};
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sfx.tap();view(b.dataset.v)}});
 
 save();drawStats();drawPath();view(S.view==='book'?'book':'learn');
+/* first load: the cheers, the next lesson's topic and anything due for review; the rest follows quietly on Wi-Fi */
+setTimeout(()=>{loadPack('common');const nd=NODES[currentIdx()];if(nd)needPacks(nd.t.p);needPacks(dueP().slice(0,10));setTimeout(()=>prefetchAll(false),5000)},0);
 }
 }
 </script>
