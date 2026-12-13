@@ -1,4 +1,4 @@
-const C='lg-v4';
+const C='lg-v5';
 const FILES=['./','index.html','gu/audio.json','fr/audio.json','manifest.webmanifest','icon-192.png','icon-512.png'];
 // Install: bypass the browser's HTTP cache so a new version never saves an old copy.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
