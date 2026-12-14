@@ -134,6 +134,30 @@ h1,h2,h3,.f{font-family:"Baloo Bhai 2",Nunito,sans-serif;line-height:1.1}
 .opt.good{border-color:var(--fir);background:var(--okBg);box-shadow:0 4px 0 var(--fir)}
 .opt.bad{border-color:var(--red);background:var(--noBg);box-shadow:0 4px 0 var(--red)}
 @keyframes popIn{from{transform:scale(.85);opacity:0}}
+.sing .sgt{display:grid;line-height:1.2;flex:1;min-width:0}.sing .sgt small{color:var(--soft);font-size:13px;font-weight:600}
+.tabs3{margin:0 auto 6px;max-width:648px;width:calc(100% - 32px)}.tabs3 button{flex:1}.sing .seg button[aria-pressed=true]{background:#7b3fc4}
+.stage{display:flex;justify-content:center;margin:4px 0 8px}.fig{width:min(170px,40vw);height:auto;overflow:visible;touch-action:manipulation}.stage.sm .fig{width:96px}
+.fig .pt{cursor:pointer;transform-box:fill-box;transform-origin:center}.fig .pt>*{transition:fill .25s,stroke .25s}.fig .hit{fill:transparent!important}
+.fig [data-part=head]>*,.fig [data-part=ears]>*,.fig [data-part=hands]>*,.fig .neck{fill:#e2a97f}.fig .hair{fill:#4a2c1d;pointer-events:none}
+.fig [data-part=tummy]>*,.fig [data-part=shoulders]>*{fill:#7b3fc4}.fig [data-part=shoulders]>*{fill:#9156dc}
+.fig [data-part=arms]>*{fill:none;stroke:#e2a97f;stroke-width:15;stroke-linecap:round}
+.fig [data-part=legs]>*{fill:#2a5f9e}.fig [data-part=knees]>*{fill:#3d77bd}.fig [data-part=feet]>*{fill:#3a3335}
+.fig [data-part=eyes]>*{fill:#2b1b14}.fig [data-part=nose]>*{fill:#c98760}.fig [data-part=mouth]>*{fill:#a3364a}
+.fig .pt.on>*{fill:var(--gold)}.fig [data-part=arms].on>*{fill:none;stroke:var(--gold)}.fig .pt.on{animation:glow .8s ease-out;filter:drop-shadow(0 0 6px #f6b81c)}
+@keyframes glow{35%{transform:scale(1.2)}}
+.pic{font-size:92px;line-height:1.1;min-height:118px;display:grid;place-items:center;font-weight:900;color:#7b3fc4}.pic.pop{animation:popIn .4s}
+.sgctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;margin-bottom:6px}
+#sgMsg{text-align:center;margin:8px 0}.lyrics{display:grid;gap:8px;margin-top:10px}
+.ly{border:2px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--card);transition:border-color .2s}.ly.cur{border-color:#7b3fc4}
+.ly p{margin:0}.ly .gu{font-size:20px;font-weight:800}.ly .rom{color:var(--soft);font-size:14px}.ly .en{font-size:14px}
+.w{border-radius:8px;padding:0 2px;cursor:pointer;transition:background .15s}.w.on{background:var(--gold);color:#3b2a00}
+.pcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.pcard{font-size:46px;font-weight:900;color:#7b3fc4;min-height:96px;border:2px solid var(--line);border-radius:18px;background:var(--card);box-shadow:0 4px 0 var(--line)}
+.glisten{text-align:center;margin:6px 0}.grev{text-align:center;min-height:30px;font-weight:700}.grev .rom{color:var(--soft)}.gprog{color:var(--soft);font-size:14px;font-weight:700}
+.gline{border:2px solid var(--line);border-radius:16px;padding:12px;margin:8px 0;text-align:center}.gline .gu{font-size:21px;font-weight:800;margin:0}.gline .en{margin:0;color:var(--soft);font-size:14px}
+.gap{display:inline-block;min-width:3em;border-bottom:3px solid #7b3fc4;color:#7b3fc4}.gap.ok{color:var(--okInk)}.gdone{text-align:center;padding:30px 0}
+.node.song button{transform:scale(.8);background:var(--gold);box-shadow:0 7px 0 var(--goldD)}.node.song svg.ic{stroke:#5a3d00}.node.song.lock button{background:var(--chip);box-shadow:0 7px 0 var(--line)}.node.song.lock svg.ic{stroke:var(--soft)}
+@media (prefers-reduced-motion:reduce){.fig .pt.on,.pic.pop{animation:none}}
+
 .ans{min-height:122px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:8px 0;background:repeating-linear-gradient(transparent 0 58px,var(--line) 58px 60px)}
 .bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
 .tile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700;min-height:48px;box-shadow:0 4px 0 var(--line);animation:popIn .22s}
@@ -302,7 +326,7 @@ mark{background:light-dark(#ffe58a,#5a4400);color:inherit;border-radius:4px;padd
 
 <script>
 {
-const PACKS=/*PACKS*/{"gu":{"greet":"gu/a/greet.22064a75.json","meet":"gu/a/meet.47fdad3a.json","me":"gu/a/me.94f30dda.json","family":"gu/a/family.b552b721.json","feel":"gu/a/feel.99cffde4.json","food":"gu/a/food.2def9785.json","meal":"gu/a/meal.aedf0aaf.json","home":"gu/a/home.a299ee1b.json","out":"gu/a/out.0ee1aecb.json","games":"gu/a/games.35948420.json","fun":"gu/a/fun.c7e967c0.json","describe":"gu/a/describe.b70333ba.json","weather":"gu/a/weather.30c8ba46.json","phone":"gu/a/phone.7fe3e7fc.json","nums":"gu/a/nums.8e38d9b3.json","days":"gu/a/days.5e5805b8.json","health":"gu/a/health.cf62d8da.json","fest":"gu/a/fest.45470ea6.json","common":"gu/a/common.c8292057.json"},"fr":{"basics":"fr/a/basics.ddf884e4.json","meet":"fr/a/meet.4f5eff45.json","me":"fr/a/me.e61157d5.json","family":"fr/a/family.4f0125cd.json","feel":"fr/a/feel.44e77e65.json","noel":"fr/a/noel.d8b11d65.json","market":"fr/a/market.39a4a7c7.json","shop":"fr/a/shop.55586842.json","cafe":"fr/a/cafe.48a8f862.json","meal":"fr/a/meal.fa0d7390.json","travel":"fr/a/travel.42757c2e.json","hotel":"fr/a/hotel.12360e9b.json","home":"fr/a/home.dceea761.json","games":"fr/a/games.43a41ba9.json","fun":"fr/a/fun.30798325.json","describe":"fr/a/describe.a76e6677.json","weather":"fr/a/weather.cad9662e.json","phone":"fr/a/phone.4ece21a6.json","nums":"fr/a/nums.3e7ea824.json","days":"fr/a/days.efb958d0.json","help":"fr/a/help.f501ba1e.json","common":"fr/a/common.bb633a84.json"}}/*END*/;
+const PACKS=/*PACKS*/{"gu":{"greet":"gu/a/greet.22064a75.json","meet":"gu/a/meet.47fdad3a.json","me":"gu/a/me.94f30dda.json","family":"gu/a/family.b552b721.json","rhymes":"gu/a/rhymes.0449fda8.json","feel":"gu/a/feel.60d74c8a.json","food":"gu/a/food.da59def1.json","meal":"gu/a/meal.17a14524.json","home":"gu/a/home.1eef22e4.json","out":"gu/a/out.0ee1aecb.json","games":"gu/a/games.8ddea4c1.json","fun":"gu/a/fun.c7e967c0.json","describe":"gu/a/describe.b70333ba.json","weather":"gu/a/weather.98391743.json","phone":"gu/a/phone.7fe3e7fc.json","nums":"gu/a/nums.6b8d579a.json","days":"gu/a/days.5e5805b8.json","health":"gu/a/health.63c8dd55.json","fest":"gu/a/fest.45470ea6.json","common":"gu/a/common.c8292057.json"},"fr":{"basics":"fr/a/basics.ddf884e4.json","meet":"fr/a/meet.4f5eff45.json","me":"fr/a/me.e61157d5.json","family":"fr/a/family.4f0125cd.json","rhymes":"fr/a/rhymes.4bae63c6.json","feel":"fr/a/feel.44e77e65.json","noel":"fr/a/noel.773332f8.json","market":"fr/a/market.39a4a7c7.json","shop":"fr/a/shop.ebc6bfa5.json","cafe":"fr/a/cafe.f8397163.json","meal":"fr/a/meal.6dd1bf42.json","travel":"fr/a/travel.42757c2e.json","hotel":"fr/a/hotel.58aad42c.json","home":"fr/a/home.dceea761.json","games":"fr/a/games.d87c025d.json","fun":"fr/a/fun.2f469caa.json","describe":"fr/a/describe.a76e6677.json","weather":"fr/a/weather.18e7889b.json","phone":"fr/a/phone.4ece21a6.json","nums":"fr/a/nums.1c892e05.json","days":"fr/a/days.efb958d0.json","help":"fr/a/help.f501ba1e.json","common":"fr/a/common.bb633a84.json"}}/*END*/;
 const LANGS={
 gu:{code:'gu',hash:'gujarati',name:'Gujarati',native:'ગુજરાતી',color:'#b0186a',dark:'#7a0f49',speech:'gu-IN',tts:'gu',voice:/^gu/i,light:'#ff8cc6',chip:'ગુ',
 title:'Learn Gujarati',blurb:'Five-minute lessons to greet the family, talk at the dinner table, find your way and wish everyone well. Tap any Gujarati word to hear it.',
@@ -328,6 +352,7 @@ T:[
 ['દાદા',"Grandad (dad's father)",'daadaa'],['નાના',"Grandad (mum's father)",'naanaa'],['નાની',"Grandma (mum's mother)",'naani'],
 ['ભાઈ','Brother','bhaai'],['બહેન','Sister','ben'],['કાકા',"Uncle (dad's brother)",'kaakaa'],['મામા',"Uncle (mum's brother)",'maamaa'],
 ['માસી',"Aunt (mum's sister)",'maasi'],['ફોઈ',"Aunt (dad's sister)",'foi'],['આ મારી બહેન છે','This is my sister','aa maari ben chhe']]},
+{id:"rhymes",name:"Rhymes & songs",sub:"Sing, point and learn",c:"#7b3fc4",d:"#56298c",p:[["માથું","Head","maathu"],["ખભા","Shoulders","khabhaa"],["ઘૂંટણ","Knees","ghoontan"],["પગ","Feet / legs","pag"],["આંખ","Eye","aankh"],["કાન","Ear","kaan"],["મોં","Mouth","mo"],["નાક","Nose","naak"],["આંખ ને કાન","Eyes and ears","aankh ne kaan"],["મોં ને નાક","Mouth and nose","mo ne naak"],["મામાનું ઘર કેટલે?","How far is Uncle's house?","maamaanu ghar ketle?"],["દીવો","Lamp","deevo"],["આવ રે વરસાદ","Come, O rain","aav re varsaad"],["વરસાદ","Rain","varsaad"],["ઊની ઊની રોટલી","Hot, hot rotli","oonee oonee rotlee"],["તાળી પાડો","Clap your hands","taalee paado"],["ગણીએ આપણે સાથ","Let's count together","ganeeye aapne saath"]],songs:[{"name":"માથું, ખભા, ઘૂંટણ, પગ","en":"Head, shoulders, knees and feet (our Gujarati version of the English song)","fig":"body","lines":[["માથું, ખભા, ઘૂંટણ, પગ, ઘૂંટણ, પગ","Head, shoulders, knees, feet, knees, feet","maathu, khabhaa, ghoontan, pag, ghoontan, pag"],["માથું, ખભા, ઘૂંટણ, પગ, ઘૂંટણ, પગ","Head, shoulders, knees, feet, knees, feet","maathu, khabhaa, ghoontan, pag, ghoontan, pag"],["આંખ ને કાન ને મોં ને નાક","Eyes and ears and mouth and nose","aankh ne kaan ne mo ne naak"],["માથું, ખભા, ઘૂંટણ, પગ, ઘૂંટણ, પગ","Head, shoulders, knees, feet, knees, feet","maathu, khabhaa, ghoontan, pag, ghoontan, pag"]],"pics":{"માથું":"head","ખભા":"shoulders","ઘૂંટણ":"knees","પગ":"feet","આંખ":"eyes","કાન":"ears","મોં":"mouth","નાક":"nose"},"vocab":[["માથું","Head","maathu","head"],["ખભા","Shoulders","khabhaa","shoulders"],["ઘૂંટણ","Knees","ghoontan","knees"],["પગ","Feet / legs","pag","feet"],["આંખ","Eye","aankh","eyes"],["કાન","Ear","kaan","ears"],["મોં","Mouth","mo","mouth"],["નાક","Nose","naak","nose"]]},{"name":"મામાનું ઘર કેટલે?","en":"How far is Uncle's house?","fig":"cards","lines":[["મામાનું ઘર કેટલે?","How far is Uncle's house?","maamaanu ghar ketle?"],["દીવો બળે એટલે","As far as the lamp is burning","deevo bale etle"],["દીવો મેં તો દીઠો","I saw the lamp","deevo me to deetho"],["મામો લાગે મીઠો","Uncle seems so sweet","maamo laage meetho"]],"pics":{"ઘર":"🏠","દીવો":"🪔","મામો":"👨","મીઠો":"🍬"},"vocab":[["ઘર","House","ghar","🏠"],["દીવો","Lamp","deevo","🪔"],["મામો","Uncle (mum's brother)","maamo","👨"],["મીઠો","Sweet","meetho","🍬"]]},{"name":"આવ રે વરસાદ","en":"Come, O rain","fig":"cards","lines":[["આવ રે વરસાદ","Come, O rain","aav re varsaad"],["ઘેબરિયો પરસાદ","Bring a sweet offering","ghebariyo parsaad"],["ઊની ઊની રોટલી","Hot, hot rotli","oonee oonee rotlee"],["ને કારેલાનું શાક","And bitter gourd curry","ne kaarelaanu shaak"]],"pics":{"વરસાદ":"🌧️","રોટલી":"🫓","શાક":"🥘","ઊની":"🔥"},"vocab":[["વરસાદ","Rain","varsaad","🌧️"],["રોટલી","Rotli (flatbread)","rotlee","🫓"],["શાક","Vegetable curry","shaak","🥘"],["ઊની","Hot","oonee","🔥"]]},{"name":"એક, બે, ત્રણ, ચાર","en":"One, two, three, four (a counting chant)","fig":"cards","lines":[["એક, બે, ત્રણ, ચાર","One, two, three, four","ek, be, tran, chaar"],["તાળી પાડો વારંવાર","Clap your hands again and again","taalee paado vaaramvaar"],["પાંચ, છ, સાત, આઠ","Five, six, seven, eight","paanch, chha, saat, aath"],["ગણીએ આપણે સાથ","Let's count together","ganeeye aapne saath"],["નવ, દસ, બસ!","Nine, ten, that's enough!","nav, das, bas!"]],"pics":{"એક":"1","બે":"2","ત્રણ":"3","ચાર":"4","પાંચ":"5","છ":"6","સાત":"7","આઠ":"8","નવ":"9","દસ":"10","તાળી":"👏"},"vocab":[["એક","One","ek","1"],["બે","Two","be","2"],["ત્રણ","Three","tran","3"],["ચાર","Four","chaar","4"],["પાંચ","Five","paanch","5"],["છ","Six","chha","6"],["સાત","Seven","saat","7"],["આઠ","Eight","aath","8"],["નવ","Nine","nav","9"],["દસ","Ten","das","10"],["તાળી","Clap","taalee","👏"]]}]},
 {id:"feel",name:"Feelings",sub:"Happy, cold, bored or worried",c:'#c0396b',d:'#86264a',p:[
 ["તમને કેવું લાગે છે?","How are you feeling?","tamne kevu laage chhe?"],["હું ખુશ છું","I'm happy","hu khush chhu"],["હું ઉદાસ છું","I'm sad","hu udaas chhu"],["મને ઠંડી લાગે છે","I'm cold","mane thandi laage chhe"],["મને ગરમી લાગે છે","I'm hot","mane garmi laage chhe"],["મને કંટાળો આવે છે","I'm bored","mane kantaalo aave chhe"],["મને ઊંઘ આવે છે","I'm sleepy","mane oongh aave chhe"],["મને ચિંતા થાય છે","I'm worried","mane chintaa thaay chhe"],["મને ડર લાગે છે","I'm scared","mane dar laage chhe"],["મને બહુ આનંદ થયો","I'm so pleased","mane bahu aanand thayo"],["મને તમારી યાદ આવી","I missed you","mane tamaari yaad aavi"],["ચિંતા ન કરો","Don't worry","chintaa na karo"]]},
 {id:'food',name:'Food & eating',sub:'At the table',c:'#d9731a',d:'#9c4f0c',p:[
@@ -406,6 +431,7 @@ T:[
 ["J'habite à Londres","I live in London","zha-BEET ah LOHN-druh"],["J'ai trente ans","I'm thirty","zhay trahnt AHN"],["J'ai deux enfants","I have two children","zhay duhz ahn-FAHN"],["Je fais des études","I'm a student","zhuh fay dayz ay-TEWD"],["J'étudie l'histoire","I study history","zhay-tew-DEE lees-TWAR"],["Je travaille dans un bureau","I work in an office","zhuh tra-VYE dahnz uhn bew-ROH"],["Vous faites quoi dans la vie ?","What do you do for a living?","voo fet KWAH dahn la VEE"],["Qu'est-ce que tu aimes faire ?","What do you like doing?","kess kuh tew EM FAIR"],["J'aime cuisiner","I like cooking","zhem kwee-zee-NAY"],["J'aime lire","I like reading","zhem LEER"],["J'adore le football","I love football","zha-DOR luh foot-BOL"],["J'aime voyager","I like travelling","zhem vwah-ya-ZHAY"]]},
 {id:"family",name:"Family",sub:"Who is who",c:'#0e7c86',d:'#095860',p:[
 ["La famille","The family","la fa-MEE"],["Ma mère","My mum","ma MAIR"],["Mon père","My dad","mohn PAIR"],["Ma grand-mère","My grandma","ma grahn-MAIR"],["Mon grand-père","My grandad","mohn grahn-PAIR"],["Mon frère","My brother","mohn FRAIR"],["Ma sœur","My sister","ma SUR"],["Mon fils","My son","mohn FEESS"],["Ma fille","My daughter","ma FEE"],["Mon oncle et ma tante","My uncle and aunt","mohn OHN-kluh ay ma TAHNT"],["Mon cousin","My cousin","mohn koo-ZAN"],["Voici mes enfants","These are my children","vwah-SEE mayz ahn-FAHN"]]},
+{id:"rhymes",name:"Rhymes & songs",sub:"Sing, point and learn",c:"#7b3fc4",d:"#56298c",p:[["La tête","Head","la TET"],["Les épaules","Shoulders","layz ay-POHL"],["Les genoux","Knees","lay zhuh-NOO"],["Les pieds","Feet","lay PYAY"],["Les yeux","Eyes","layz YUH"],["Les oreilles","Ears","layz or-AY"],["La bouche","Mouth","la BOOSH"],["Le nez","Nose","luh NAY"],["Le doigt","Finger","luh DWAH"],["Le coude","Elbow","luh KOOD"],["J'ai deux yeux","I have two eyes","zhay duh ZYUH"],["Une bouche et un nez","A mouth and a nose","ewn BOOSH ay uhn NAY"],["Savez-vous planter les choux ?","Do you know how to plant cabbages?","sa-vay VOO plahn-TAY lay SHOO"],["On les plante avec le doigt","We plant them with a finger","ohn lay PLAHNT a-VEK luh DWAH"],["Une poule sur un mur","A hen on a wall","ewn POOL sewr uhn MEWR"],["Du pain dur","Hard bread","dew pan DEWR"],["Nous irons au bois","We'll go to the woods","noo-zee-ROHN oh BWAH"],["Les cerises","Cherries","lay suh-REEZ"]],songs:[{"name":"Tête, épaules, genoux et pieds","en":"Head, shoulders, knees and toes","fig":"body","lines":[["Tête, épaules, genoux et pieds, genoux et pieds","Head, shoulders, knees and feet, knees and feet","tet, ay-POHL, zhuh-NOO ay PYAY, zhuh-NOO ay PYAY"],["Tête, épaules, genoux et pieds, genoux et pieds","Head, shoulders, knees and feet, knees and feet","tet, ay-POHL, zhuh-NOO ay PYAY, zhuh-NOO ay PYAY"],["J'ai deux yeux, deux oreilles, une bouche et un nez","I have two eyes, two ears, a mouth and a nose","zhay duh-ZYUH, duh-zor-AY, ewn BOOSH ay uhn NAY"],["Tête, épaules, genoux et pieds, genoux et pieds","Head, shoulders, knees and feet, knees and feet","tet, ay-POHL, zhuh-NOO ay PYAY, zhuh-NOO ay PYAY"]],"pics":{"tête":"head","épaules":"shoulders","genoux":"knees","pieds":"feet","yeux":"eyes","oreilles":"ears","bouche":"mouth","nez":"nose"},"vocab":[["La tête","Head","la TET","head"],["Les épaules","Shoulders","layz ay-POHL","shoulders"],["Les genoux","Knees","lay zhuh-NOO","knees"],["Les pieds","Feet","lay PYAY","feet"],["Les yeux","Eyes","layz YUH","eyes"],["Les oreilles","Ears","layz or-AY","ears"],["La bouche","Mouth","la BOOSH","mouth"],["Le nez","Nose","luh NAY","nose"]]},{"name":"Savez-vous planter les choux ?","en":"Do you know how to plant cabbages?","fig":"body","lines":[["Savez-vous planter les choux","Do you know how to plant cabbages","sa-vay VOO plahn-TAY lay SHOO"],["À la mode, à la mode","The way it's done, the way it's done","ah la MOD, ah la MOD"],["Savez-vous planter les choux","Do you know how to plant cabbages","sa-vay VOO plahn-TAY lay SHOO"],["À la mode de chez nous ?","The way we do it at home?","ah la MOD duh shay NOO"],["On les plante avec le doigt","We plant them with a finger","ohn lay PLAHNT a-VEK luh DWAH"],["À la mode, à la mode","The way it's done, the way it's done","ah la MOD, ah la MOD"],["On les plante avec le doigt","We plant them with a finger","ohn lay PLAHNT a-VEK luh DWAH"],["À la mode de chez nous","The way we do it at home","ah la MOD duh shay NOO"],["On les plante avec le coude","We plant them with an elbow","ohn lay PLAHNT a-VEK luh KOOD"],["À la mode, à la mode","The way it's done, the way it's done","ah la MOD, ah la MOD"],["On les plante avec le coude","We plant them with an elbow","ohn lay PLAHNT a-VEK luh KOOD"],["À la mode de chez nous","The way we do it at home","ah la MOD duh shay NOO"],["On les plante avec le nez","We plant them with the nose","ohn lay PLAHNT a-VEK luh NAY"],["À la mode, à la mode","The way it's done, the way it's done","ah la MOD, ah la MOD"],["On les plante avec le nez","We plant them with the nose","ohn lay PLAHNT a-VEK luh NAY"],["À la mode de chez nous","The way we do it at home","ah la MOD duh shay NOO"]],"pics":{"doigt":"hands","coude":"arms","nez":"nose"},"vocab":[["Le doigt","Finger","luh DWAH","hands"],["Le coude","Elbow","luh KOOD","arms"],["Le nez","Nose","luh NAY","nose"]]},{"name":"Un, deux, trois, nous irons au bois","en":"One, two, three, we'll go to the woods","fig":"cards","lines":[["Un, deux, trois, nous irons au bois","One, two, three, we'll go to the woods","uhn, duh, TWAH, noo-zee-ROHN oh BWAH"],["Quatre, cinq, six, cueillir des cerises","Four, five, six, to pick cherries","KAT-ruh, SANK, SEESS, kuh-YEER day suh-REEZ"],["Sept, huit, neuf, dans mon panier neuf","Seven, eight, nine, in my new basket","SET, WEET, NUF, dahn mohn pan-YAY NUF"],["Dix, onze, douze, elles seront toutes rouges","Ten, eleven, twelve, they'll all be red","DEESS, OHNZ, DOOZ, el suh-ROHN toot ROOZH"]],"pics":{"un":"1","deux":"2","trois":"3","quatre":"4","cinq":"5","six":"6","sept":"7","huit":"8","neuf":"9","dix":"10","onze":"11","douze":"12","cerises":"🍒","bois":"🌳","panier":"🧺"},"vocab":[["Un","One","uhn","1"],["deux","Two","duh","2"],["trois","Three","TWAH","3"],["Quatre","Four","KAT-ruh","4"],["cinq","Five","SANK","5"],["six","Six","SEESS","6"],["Sept","Seven","SET","7"],["huit","Eight","WEET","8"],["neuf","Nine (and new!)","NUF","9"],["Dix","Ten","DEESS","10"],["onze","Eleven","OHNZ","11"],["douze","Twelve","DOOZ","12"],["cerises","Cherries","suh-REEZ","🍒"],["bois","Woods","BWAH","🌳"],["panier","Basket","pan-YAY","🧺"]]},{"name":"Une poule sur un mur","en":"A hen on a wall","fig":"cards","lines":[["Une poule sur un mur","A hen on a wall","ewn POOL sewr uhn MEWR"],["Qui picore du pain dur","Pecking at hard bread","kee pee-KOR dew pan DEWR"],["Picoti, picota","Peck-peck, peck-peck","pee-ko-TEE, pee-ko-TAH"],["Lève la queue et puis s'en va","Lifts her tail and off she goes","LEV la KUH ay pwee sahn VAH"]],"pics":{"poule":"🐔","mur":"🧱","pain":"🍞","queue":"🪶","va":"👋"},"vocab":[["poule","Hen","POOL","🐔"],["mur","Wall","MEWR","🧱"],["pain","Bread","PAN","🍞"],["queue","Tail","KUH","🪶"],["va","Goes (away)","VAH","👋"]]}]},
 {id:"feel",name:"Feelings",sub:"Happy, cold, bored or worried",c:'#c0396b',d:'#86264a',p:[
 ["Comment tu te sens ?","How are you feeling?","ko-MAHN tew tuh SAHN"],["Je suis ravi !","I'm delighted!","zhuh swee ra-VEE"],["Je suis triste","I'm sad","zhuh swee TREEST"],["J'ai froid","I'm cold","zhay FRWAH"],["J'ai chaud","I'm hot","zhay SHOH"],["J'ai faim","I'm hungry","zhay FAN"],["J'ai soif","I'm thirsty","zhay SWAF"],["J'ai peur","I'm scared","zhay PUR"],["Je m'ennuie","I'm bored","zhuh mahn-NWEE"],["J'ai sommeil","I'm sleepy","zhay so-MAY"],["Ne t'inquiète pas","Don't worry","nuh tan-KYET PAH"],["Tu m'as manqué","I missed you","tew ma mahn-KAY"]]},
 {id:'noel',name:'Christmas',sub:'Greetings and festive words',c:'#c8162f',d:'#8f0c1f',p:[
@@ -513,7 +539,7 @@ let GEN='';try{GEN=localStorage.getItem('gender')||''}catch(e){}if(GEN!=='m'&&GE
 const VAR=LG.VAR||{};T.forEach(t=>t.p.forEach(p=>{const v=VAR[p[0]];if(!v)return;p.v=v;if(GEN&&v[GEN]){p[0]=v[GEN][0];p[2]=v[GEN][1]}}));
 const gnote=p=>!GEN&&p.v?`<span class="gnote">${['m','f'].map(g=>`${g==='m'?'Man':'Woman'}: <button class="fr" data-fr="${esc(p.v[g][0])}" aria-label="Hear the ${g==='m'?'man':'woman'}'s version, ${esc(p.v[g][0])}">${esc(p.v[g][0])}</button>`).join(' · ')}</span>`:'';
 const allP=T.flatMap(t=>t.p);
-const ic={...LG.ic,gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',check:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'};
+const ic={...LG.ic,rhymes:'<circle cx="12" cy="6" r="3"/><path d="M12 9v7M5 9l7 3 7-3M8 22l4-6 4 6"/>',song:'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',gift:'<rect x="4" y="10" width="16" height="11" rx="1"/><path d="M3 7h18v3H3zM12 7v14M12 7c-2-4-6-4-5-1s5 1 5 1 4 2 5-1-3-3-5 1"/>',check:'<path d="M5 12l5 5 9-10"/>',lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>'};
 const svgI=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb02e" d="M12 2c1 4 7 6 7 12a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 2-9z"/><path fill="#ffe08a" d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-2 2-3 3-5z"/></svg>';
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f6b81c" stroke="#fff3c4" stroke-width="1" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>';
@@ -569,7 +595,7 @@ if(ss.speaking||ss.pending){ss.cancel();setTimeout(()=>ss.speak(u),80)}else ss.s
 const clips={},PK=PACKS[code]||{},packP={},packOK={},TXT2PACK={};let curClip=null;
 const nrm=t=>t.replace(/…/g,'').replace(' / ',', ');
 const wsplit=s=>s.replace(/[!?…,]/g,'').trim().split(/\s+/);
-T.forEach(t=>t.p.forEach(p=>{[p[0],...(p.v?[p.v.m[0],p.v.f[0]]:[])].forEach(x=>[nrm(x),...wsplit(x)].forEach(w=>{if(!(w in TXT2PACK))TXT2PACK[w]=t.id}))}));
+T.forEach(t=>{const add=x=>[nrm(x),...wsplit(x)].forEach(w=>{if(!(w in TXT2PACK))TXT2PACK[w]=t.id});t.p.forEach(p=>[p[0],...(p.v?[p.v.m[0],p.v.f[0]]:[])].forEach(add));(t.songs||[]).forEach(sg=>sg.lines.forEach(l=>add(l[0])))});
 (LG.CHEER?[...LG.CHEER.win,...LG.CHEER.keep]:[]).forEach(c=>{const w=nrm(c[0]);if(!(w in TXT2PACK))TXT2PACK[w]='common'});
 const loadPack=id=>{if(!PK[id])return Promise.resolve();if(packP[id])return packP[id];
 return packP[id]=fetch(PK[id]).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{Object.assign(clips,j);packOK[id]=1}).catch(()=>{delete packP[id]})};
@@ -639,8 +665,8 @@ const lro=new ResizeObserver(lights);lro.observe($('#lights'));
 $('#deco').innerHTML=LG.deco();
 
 /* path */
-const NODES=[];T.forEach(t=>{for(let n=1;n<=3;n++)NODES.push({t,n,kind:'lesson'});NODES.push({t,kind:'gift'})});
-const status=nd=>{const d=S.done[nd.t.id]||0;if(nd.kind==='gift')return S.gifts[nd.t.id]?'open':d>=3?'ready':'lock';return d>=nd.n?'done':'avail'};
+const NODES=[];T.forEach(t=>{const sg=t.songs||[];for(let n=1;n<=3;n++){if(sg[n-1])NODES.push({t,s:n-1,kind:'song'});NODES.push({t,n,kind:'lesson'})}for(let k=3;k<sg.length;k++)NODES.push({t,s:k,kind:'song'});NODES.push({t,kind:'gift'})});
+const status=nd=>{if(nd.kind==='song')return S.sung&&S.sung[nd.t.id+'.'+nd.s]?'sung':'avail';const d=S.done[nd.t.id]||0;if(nd.kind==='gift')return S.gifts[nd.t.id]?'open':d>=3?'ready':'lock';return d>=nd.n?'done':'avail'};
 const currentIdx=()=>{const i=NODES.findIndex(nd=>nd.kind==='lesson'?status(nd)!=='done':status(nd)==='ready');return i<0?NODES.length:i};
 const ctaInfo=()=>{const cur=currentIdx(),nd=NODES[cur];
 if(!nd)return dueP().length?{label:'Review your phrases ▸',go:startReview}:null;
@@ -654,12 +680,12 @@ const OFF=[0,-1,-1.3,-.6,.4,1.1,1.3,.6];
 const drawPath=()=>{const cur=currentIdx();let html='',i=0;
 T.forEach(t=>{const d=Math.min(3,S.done[t.id]||0);
 html+=`<div class="unit" style="background:${t.c}"><div><h2>${esc(t.name)}</h2><p>${esc(t.sub)}</p></div><span class="cnt">${d}/3</span></div><div class="path">`;
-for(let k=0;k<4;k++,i++){const nd=NODES[i],st=status(nd),locked=i>cur&&st!=='done'&&st!=='open',isCur=i===cur;
+const first=i;for(;i<NODES.length&&NODES[i].t===t;i++){const nd=NODES[i],st=status(nd),locked=(nd.kind==='song'?first>cur:i>cur)&&st!=='done'&&st!=='open'&&st!=='sung',isCur=i===cur;
 let cls='node',icon;
-if(nd.kind==='gift'){cls+=' gift '+st;icon=svgI('gift')}
+if(nd.kind==='song'){cls+=' song'+(st==='sung'?' sung':locked?' lock':'');icon=svgI(locked?'lock':'song')}else if(nd.kind==='gift'){cls+=' gift '+st;icon=svgI('gift')}
 else if(st==='done'){cls+=' done';icon=svgI('check')}else if(locked){cls+=' lock';icon=svgI('lock')}else icon=svgI(t.id);
 if(isCur)cls+=' cur';
-const label=nd.kind==='gift'?`${t.name} gift box`:`${t.name} lesson ${nd.n}`;
+const label=nd.kind==='song'?`Sing-along: ${t.songs[nd.s].en}`:nd.kind==='gift'?`${t.name} gift box`:`${t.name} lesson ${nd.n}`;
 html+=`<div class="${cls}" style="--o:${OFF[i%8]};--c:${t.c};--d:${t.d}" data-i="${i}">${isCur?`<span class="start" aria-hidden="true">${nd.kind==='gift'?'Open me!':(d?'Continue':'Start')}</span>`:''}<button aria-label="${esc(label)}${locked?' (locked)':st==='done'?' (done)':''}">${icon}</button></div>`}
 html+='</div>'});
 $('#path').innerHTML=html;
@@ -677,6 +703,7 @@ el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
 setTimeout(()=>{gliding=false;el.classList.remove('go');const n=ctaInfo();if(n)n.go()},quick?0:420)};
 if(quick)arrive();else{window.addEventListener('scrollend',arrive);setTimeout(arrive,1100)}});
 $('#path').addEventListener('click',e=>{const el=e.target.closest('.node');if(!el)return;const i=+el.dataset.i,nd=NODES[i],st=status(nd),cur=currentIdx();
+if(nd.kind==='song'){if(NODES.findIndex(n=>n.t===nd.t)>cur){shakeEl(el);sfx.no();toast('Finish the lessons above first');return}sfx.tap();openSong(nd.t,nd.s);return}
 if(nd.kind==='gift'){if(st==='ready')openGift(nd.t,el);else if(st==='open')toast(LG.opened);else{shakeEl(el);sfx.no();toast(`Finish all 3 ${nd.t.name} lessons to open this`)}return}
 if(i>cur&&st!=='done'){shakeEl(el);sfx.no();toast('Finish the lessons above first');return}
 sfx.tap();startLesson(nd.t,nd.n)});
@@ -694,6 +721,123 @@ const ps=Array.from({length:n},()=>({x:ox,y:oy,vx:(Math.random()-.5)*16,vy:-Math
 let f=0;const tick=()=>{cx.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;
 if(p.s){cx.beginPath();for(let k=0;k<10;k++){const r=k%2?p.r*.45:p.r,an=k*Math.PI/5;cx.lineTo(Math.cos(an)*r,Math.sin(an)*r)}cx.fill()}else cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()});
 if(++f<170)requestAnimationFrame(tick);else{cx.clearRect(0,0,W,H);cv.hidden=true}};tick()};
+
+/* sing-along: action rhymes with a figure that lights up, a pointing game and a fill-the-gap game */
+const FIG=`<svg viewBox="0 0 200 300" class="fig" role="img" aria-label="A friendly figure. Tap a body part to hear its name.">
+<g class="pt" data-part="feet"><ellipse cx="82" cy="283" rx="17" ry="9"/><ellipse cx="118" cy="283" rx="17" ry="9"/></g>
+<g class="pt" data-part="legs"><rect x="78" y="186" width="18" height="94" rx="9"/><rect x="104" y="186" width="18" height="94" rx="9"/></g>
+<g class="pt" data-part="knees"><circle cx="87" cy="234" r="11"/><circle cx="113" cy="234" r="11"/></g>
+<g class="pt" data-part="arms"><path d="M68 118Q47 142 44 172"/><path d="M132 118Q153 142 156 172"/></g>
+<g class="pt" data-part="hands"><circle cx="44" cy="180" r="12"/><circle cx="156" cy="180" r="12"/></g>
+<g class="pt" data-part="tummy"><rect x="68" y="102" width="64" height="92" rx="26"/></g>
+<g class="pt" data-part="shoulders"><circle cx="72" cy="114" r="14"/><circle cx="128" cy="114" r="14"/></g>
+<rect class="neck" x="92" y="88" width="16" height="18" rx="6"/>
+<g class="pt" data-part="ears"><ellipse cx="62" cy="60" rx="9" ry="13"/><ellipse cx="138" cy="60" rx="9" ry="13"/></g>
+<g class="pt" data-part="head"><circle cx="100" cy="58" r="38"/></g>
+<path class="hair" d="M62 54Q64 16 100 17Q136 16 138 54Q126 32 100 33Q76 32 62 54z"/>
+<g class="pt" data-part="eyes"><circle cx="86" cy="57" r="11" class="hit"/><circle cx="114" cy="57" r="11" class="hit"/><circle cx="86" cy="57" r="5.5"/><circle cx="114" cy="57" r="5.5"/></g>
+<g class="pt" data-part="nose"><circle cx="100" cy="68" r="8" class="hit"/><path d="M100 61q-6 9 0 11q6-2 0-11z"/></g>
+<g class="pt" data-part="mouth"><ellipse cx="100" cy="83" rx="14" ry="7" class="hit"/><path d="M87 79Q100 92 113 79Q100 85 87 79z"/></g>
+</svg>`;
+const MUSIC='<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>';
+const isPart=x=>/^[a-z]+$/.test(x||'');
+let SG=null,sgGen=0,sgSrcs=[];
+const sgKey=w=>w.toLowerCase().replace(/[.!?…,;:«»"]/g,'');
+const sgToks=line=>{const out=[];line.split(/\s+/).forEach(tk=>{if(/\p{L}/u.test(tk))out.push(tk);else if(out.length)out[out.length-1]+=' '+tk});return out};
+const sgBuf=async txt=>{if(!clips[txt]){const k=TXT2PACK[txt]||SG&&SG.t.id;if(k)await loadPack(k)}const b=clips[txt];if(!b||!AC)return null;
+try{const c=getAC();return bufs[txt]||(bufs[txt]=await c.decodeAudioData(b64(b)))}catch(e){return null}};
+const sgStop=()=>{sgGen++;sgSrcs.forEach(x=>{try{x.stop()}catch(e){}});sgSrcs=[];document.querySelectorAll('.sing .w.on,.fig .pt.on').forEach(x=>x.classList.remove('on'))};
+const sgAt=(g,t,fn)=>{const c=getAC();setTimeout(()=>{if(g===sgGen)fn()},Math.max(0,(t-c.currentTime)*1000))};
+const sgSrc=(buf,t,rate=1)=>{const c=getAC(),s=c.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(c.destination);s.start(t);sgSrcs.push(s);return s};
+const sgLight=pic=>{if(!pic)return;if(isPart(pic)){document.querySelectorAll('.fig .pt.on').forEach(x=>x.classList.remove('on'));const el=document.querySelector(`.fig .pt[data-part="${pic}"]`);if(el){el.classList.remove('on');void el.getBoundingClientRect();el.classList.add('on')}}
+else{const p=$('#sgPic');if(p){p.textContent=pic;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}}};
+const sgHl=(i,j)=>{document.querySelectorAll('.sing .ly').forEach(l=>l.classList.toggle('cur',+l.dataset.l===i));
+document.querySelectorAll('.sing .w.on').forEach(x=>x.classList.remove('on'));const w=document.querySelector(`.sing .ly[data-l="${i}"] .w[data-w="${j}"]`);
+if(w){w.classList.add('on');if(j===0)w.closest('.ly').scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'});sgLight(SG.song.pics[sgKey(w.textContent)])}};
+/* one line: slow = word by word on a steady beat; normal / fast = the whole line, words lit in step */
+const sgLine=async(i,g,speed,gap)=>{const c=getAC(),line=SG.song.lines[i][0],toks=sgToks(line);
+if(speed==='slow'||gap!=null){const bs=await Promise.all(toks.map(w=>sgBuf(nrm(w).replace(/[!?…,.;:«»"]/g,'').trim())));if(g!==sgGen)return;
+let t=c.currentTime+.1;toks.forEach((w,j)=>{const b=bs[j];if(j===gap){sgAt(g,t,()=>{sgHl(i,j);tone(440,0,.08,'sine',.05)});t+=.7;return}
+if(b)sgSrc(b,t);sgAt(g,t,()=>sgHl(i,j));t+=Math.max(gap!=null?.55:.68,(b?b.duration:.45)+.06)});
+await new Promise(r=>sgAt(g,t,r));return}
+const rate=speed==='fast'?1.3:1,b=await sgBuf(nrm(line));if(g!==sgGen)return;
+if(!b){speak(line,false,true);const per=.5/rate;toks.forEach((w,j)=>setTimeout(()=>{if(g===sgGen)sgHl(i,j)},j*per*1000));await new Promise(r=>setTimeout(r,toks.length*per*1000+300));return}
+const t0=c.currentTime+.06,dur=b.duration/rate,pad=.09/rate,span=Math.max(.2,dur-2*pad),lens=toks.map(w=>w.replace(/[^\p{L}\p{M}]/gu,'').length+1),tot=lens.reduce((a,x)=>a+x,0);
+sgSrc(b,t0,rate);let acc=0;toks.forEach((w,j)=>{sgAt(g,t0+pad+span*acc/tot,()=>sgHl(i,j));acc+=lens[j]});
+await new Promise(r=>sgAt(g,t0+dur,r))};
+const sgSing=async()=>{sgStop();const g=sgGen,speed=SG.speed;$('#sgPlay').textContent='■ Stop';$('#sgPlay').dataset.on='1';
+for(let i=0;i<SG.song.lines.length;i++){await sgLine(i,g,speed);if(g!==sgGen)return;await new Promise(r=>setTimeout(r,speed==='fast'?120:320))}
+if(g!==sgGen)return;sgStop();sgIdle();
+const next={slow:'normal',normal:'fast'}[speed];SG.sungOnce=true;
+$('#sgMsg').innerHTML=next?`<button class="b" id="sgFaster">Again, ${next==='fast'?'faster':'at full speed'}! ▸</button>`:`<p class="hint">Brilliant. Now try <strong>Point to it</strong> or <strong>Fill the gap</strong>.</p>`};
+const sgIdle=()=>{const b=$('#sgPlay');if(b){b.textContent='▶ Play the song';delete b.dataset.on}document.querySelectorAll('.sing .ly.cur').forEach(l=>l.classList.remove('cur'))};
+const sgParts=()=>[...new Set(Object.values(SG.song.pics))];
+const sgWordFor=pic=>{const k=Object.keys(SG.song.pics).find(w=>SG.song.pics[w]===pic);const v=SG.song.vocab.find(x=>x[3]===pic||sgKey(x[0])===k);return v||[k,'','']};
+const lyricsHtml=s=>s.lines.map((l,i)=>`<div class="ly" data-l="${i}"><p class="gu">${sgToks(l[0]).map((w,j)=>`<span class="w" data-w="${j}">${esc(w)}</span>`).join(' ')}</p><p class="rom">${esc(l[2])}</p><p class="en">${esc(l[1])}</p></div>`).join('');
+const sgStage=()=>SG.song.fig==='body'?`<div class="stage">${FIG}</div>`:`<div class="stage"><div class="pic" id="sgPic" aria-hidden="true">${SG.song.pics[Object.keys(SG.song.pics)[0]]}</div></div>`;
+const sgDraw=()=>{sgStop();const s=SG.song,m=SG.mode,body=$('#sgBody');
+$('#sgTabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+if(m==='sing'){body.innerHTML=`${sgStage()}<div class="sgctl"><button class="b" id="sgPlay">▶ Play the song</button>
+<div class="seg" role="group" aria-label="Speed">${['slow','normal','fast'].map(x=>`<button data-sp="${x}" aria-pressed="${SG.speed===x}">${{slow:'Slow',normal:'Normal',fast:'Fast!'}[x]}</button>`).join('')}</div></div>
+<p class="hint">${s.fig==='body'?'Do the actions as you hear the words. Tap the figure to hear any body part.':'Do the actions as you sing. Tap a word to hear it on its own.'}</p>
+<div id="sgMsg"></div><div class="lyrics">${lyricsHtml(s)}</div>`}
+else{SG.g={n:0,first:0,miss:false};body.innerHTML=`${m==='point'&&s.fig==='body'?`<div class="stage">${FIG}</div>`:''}<div id="sgQ"></div>`;sgRound()}};
+const sgRound=()=>{const s=SG.song,G=SG.g,m=SG.mode,ROUNDS=m==='point'?Math.min(8,Math.max(5,sgParts().length)):5;
+if(G.n>=ROUNDS){sgDone(G.first,ROUNDS);return}G.miss=false;const q=$('#sgQ');
+if(m==='point'){const parts=sgParts();G.bag=G.bag&&G.bag.length?G.bag:shuf(parts);let pic=G.bag.pop();if(pic===G.last&&G.bag.length){G.bag.unshift(pic);pic=G.bag.pop()}G.last=pic;G.ans=pic;const v=sgWordFor(pic);G.v=v;
+q.innerHTML=`<div class="gprog">${G.n+1} of ${ROUNDS}</div><h2 tabindex="-1">Listen, then ${s.fig==='body'?'touch it':'tap the picture'}</h2><div class="glisten"><button class="spk big" id="gSay" aria-label="Play the word">${SPK}</button></div><div id="gRev" class="grev" aria-live="polite"></div>
+${s.fig==='body'?'':`<div class="pcards">${shuf(sgPartsPick(pic)).map(x=>`<button class="pcard" data-pic="${esc(x)}" aria-label="Picture ${esc(x)}">${x}</button>`).join('')}</div>`}`;
+setTimeout(()=>speak(v[0],false,true),250)}
+else{const cand=s.lines.map((l,i)=>({i,toks:sgToks(l[0])})).flatMap(o=>o.toks.map((w,j)=>({...o,j,w})).filter(x=>s.pics[sgKey(x.w)]||Object.keys(s.pics).length===0&&sgKey(x.w).length>2));
+const c2=cand.filter(x=>`${x.i}.${x.j}`!==G.last),pick=rnd(c2.length?c2:cand);G.last=`${pick.i}.${pick.j}`;G.ans=sgKey(pick.w);
+const pool=[...new Set(cand.map(x=>sgKey(x.w)))].filter(w=>w!==G.ans);const opts=shuf([G.ans,...shuf(pool).slice(0,2)]);G.pick=pick;
+q.innerHTML=`<div class="gprog">${G.n+1} of ${ROUNDS}</div><h2 tabindex="-1">Fill the gap</h2><p class="hint">Listen to the line. Which word is missing?</p>${s.fig==='body'?`<div class="stage sm">${FIG}</div>`:''}
+<div class="gline"><p class="gu">${pick.toks.map((w,j)=>j===pick.j?`<span class="gap" id="gGap">___</span>`:esc(w)).join(' ')}</p><p class="en">${esc(s.lines[pick.i][1])}</p></div>
+<div class="glisten"><button class="b ghost" id="gLine">▶ Hear the line</button></div><div class="opts">${opts.map(w=>`<button class="opt" data-w="${esc(w)}"><span class="gu">${esc(w)}</span></button>`).join('')}</div>`;
+setTimeout(()=>sgGapPlay(),300)}
+try{q.querySelector('h2').focus({preventScroll:true})}catch(e){}};
+const sgPartsPick=pic=>{const others=shuf(sgParts().filter(x=>x!==pic)).slice(0,3);return [pic,...others]};
+const sgGapPlay=async()=>{sgStop();const g=sgGen,G=SG.g;await sgLine(G.pick.i,g,'slow',G.pick.j);if(g===sgGen)document.querySelectorAll('.sing .w.on').forEach(x=>x.classList.remove('on'))};
+const sgGot=(ok,el)=>{const G=SG.g;if(!ok){sfx.no();if(el)shakeEl(el);G.miss=true;return}
+sfx.ok();if(!G.miss)G.first++;G.n++;
+if(SG.mode==='point'){const v=G.v;sgLight(G.ans);$('#gRev').innerHTML=`<button class="fr" data-fr="${esc(v[0])}"><span class="gu">${esc(v[0])}</span></button> <span class="rom">${esc(v[2]||'')}</span> <span class="en">${esc(v[1]||'')}</span>`;
+setTimeout(()=>speak(v[0],false,true),200);setTimeout(()=>{if(SG&&SG.g===G)sgRound()},1700)}
+else{const gap=$('#gGap');if(gap){gap.textContent=G.pick.w;gap.classList.add('ok')}sgLight(SG.song.pics[G.ans]);setTimeout(()=>{if(SG&&SG.g===G)speak(SG.song.lines[G.pick.i][0],false,true)},250);setTimeout(()=>{if(SG&&SG.g===G)sgRound()},2600)}};
+const sgDone=(first,total)=>{const key=SG.t.id+'.'+SG.si;S.sung=S.sung||{};const firstTime=!S.sung[key];S.sung[key]=(S.sung[key]||0)+1;addXp(firstTime?10:5);save();drawStats(true);
+sfx.win&&sfx.win();if(!still())confetti(90);
+$('#sgQ').innerHTML=`<div class="gdone"><h2 tabindex="-1">${first===total?'Perfect!':first>=total-1?'Brilliant!':'Well done!'}</h2><p>${first} of ${total} right first time · +${firstTime?10:5} XP</p>
+<button class="b" id="gAgain">Play again</button> <button class="b ghost" id="gOther">${SG.mode==='point'?'Try Fill the gap':'Try Point to it'}</button></div>`;
+try{$('#sgQ h2').focus()}catch(e){}};
+const openSong=(t,si)=>{const song=t.songs[si];lastFocus=document.activeElement;loadPack(t.id);
+SG={t,si,song,mode:'sing',speed:'slow'};
+$('#layer').innerHTML=`<div class="lesson sing" role="dialog" aria-modal="true" aria-label="${esc(song.name)}">
+<div class="lhead"><button class="x" id="sgX" aria-label="Close the song">×</button><div class="sgt"><strong class="gu">${esc(song.name)}</strong><small>${esc(song.en)}</small></div></div>
+<div class="seg tabs3" id="sgTabs" role="group" aria-label="Activity">${[['sing','Sing along'],['point','Point to it'],['gap','Fill the gap']].map(([m,l])=>`<button data-m="${m}">${l}</button>`).join('')}</div>
+<div class="lbody" id="sgBody"></div></div>`;
+document.body.style.overflow='hidden';setBg(true);
+if(!pushed){try{history.pushState({tl:1},'');pushed=true}catch(e){}}
+const lay=$('.sing');
+lay.addEventListener('click',ev=>{const b=ev.target.closest('button'),pt=ev.target.closest('.fig .pt');
+if(ev.target.closest('#sgX')){closeSong();return}
+if(b&&b.dataset.m){sfx.tap();SG.mode=b.dataset.m;sgDraw();return}
+if(b&&b.dataset.sp){SG.speed=b.dataset.sp;lay.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x===b));if($('#sgPlay').dataset.on)sgSing();return}
+if(b&&b.id==='sgPlay'){if(b.dataset.on){sgStop();sgIdle()}else{$('#sgMsg').innerHTML='';sgSing()}return}
+if(b&&b.id==='sgFaster'){const n={slow:'normal',normal:'fast'}[SG.speed];SG.speed=n;lay.querySelectorAll('[data-sp]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.sp===n));$('#sgMsg').innerHTML='';sgSing();return}
+if(b&&b.id==='gSay'){speak(SG.g.v[0],false,true);return}
+if(b&&b.id==='gLine'){sgGapPlay();return}
+if(b&&b.id==='gAgain'){sgDraw();return}
+if(b&&b.id==='gOther'){SG.mode=SG.mode==='point'?'gap':'point';sgDraw();return}
+const w=ev.target.closest('.sing .lyrics .w');if(w){sgStop();sgIdle();const t=nrm(w.textContent).replace(/[!?…,.;:«»"]/g,'').trim();speakWord(t);sgLight(SG.song.pics[sgKey(w.textContent)]);return}
+if(SG.mode==='sing'&&pt){const v=sgWordFor(pt.dataset.part);sgLight(pt.dataset.part);if(v&&v[0])speak(v[0],false,true);return}
+if(SG.mode==='point'&&SG.g&&SG.g.n<99){if(pt&&SG.song.fig==='body'){sgGot(pt.dataset.part===SG.g.ans,pt);return}
+const cd=ev.target.closest(".pcard");if(cd){sgGot(cd.dataset.pic===SG.g.ans,cd);return}}
+if(SG.mode==='gap'&&b&&b.dataset.w!=null&&!$('#gGap.ok')){sgGot(b.dataset.w===SG.g.ans,b)}});
+sgDraw();$('#sgX').focus()};
+const closeSong=fromPop=>{if(!SG)return;sgStop();SG=null;$('#layer').innerHTML='';document.body.style.overflow='';setBg(false);
+if(pushed&&!fromPop){pushed=false;try{history.back()}catch(e){}}
+drawPath();drawStats();const f=lastFocus&&document.contains(lastFocus)?lastFocus:$('#cta');try{f&&f.focus({preventScroll:true})}catch(e){}};
+document.addEventListener('keydown',ev=>{if(SG&&ev.key==='Escape')closeSong()});
+window.__tl={sg:()=>SG,clips:()=>clips,T:()=>T,nrm};
 
 /* lesson builder */
 const words=s=>s.replace(/[!?…,]/g,'').trim().split(/\s+/);
@@ -765,7 +909,7 @@ const askLeave=()=>{if(!L)return;if($('#end')||(L.i===0&&L.state==='answer')){cl
 $('#layer').insertAdjacentHTML('beforeend',`<div class="scrim" id="leave"><div class="lsheet" role="alertdialog" aria-modal="true" aria-labelledby="lvh" aria-describedby="lvp"><h2 id="lvh">Leave this lesson?</h2><p id="lvp">You'll lose your progress in this lesson.</p><button class="b" id="keep">Keep learning</button><button class="b ghost" id="go">Leave</button></div></div>`);
 const lv=$('#leave');lv.addEventListener('click',e=>{if(e.target===lv||e.target.id==='keep'){lv.remove();$('#quit')?.focus()}else if(e.target.id==='go')closeLesson()});
 $('#keep').focus()};
-addEventListener('popstate',()=>{if(!pushed)return;pushed=false;if(!L)return;
+addEventListener('popstate',()=>{if(!pushed)return;pushed=false;if(SG){closeSong(true);return}if(!L)return;
 if($('#end')||(L.i===0&&L.state==='answer')){closeLesson();return}
 try{history.pushState({tl:1},'');pushed=true}catch(e){}askLeave()});
 const drawHearts=lost=>{const h=$('#hearts');h.innerHTML=HEART+L.hearts;h.setAttribute('aria-label',L.hearts+' hearts left');if(lost&&!still())h.animate([{transform:'scale(1)'},{transform:'scale(1.5) rotate(-12deg)'},{transform:'scale(1)'}],{duration:450})};
